@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Chart Layout - Nested Containers</title>
+<style>
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0; padding: 20px;
+    background-color: #121212;
+    color: #f0f0f0;
+  }
+
+  .content-container {
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  /* Outer container: holds charts container and terms */
+  .container {
+    display: flex;
+    gap: 30px;
+  }
+
+  /* Inner container: holds all charts rows */
+  .charts-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    padding: 10px;
+  }
+
+  /* Each row contains two charts side by side */
+  .chart-row {
+    display: flex;
+    gap: 30px;
+  }
+
+  .box {
+    background: #1e1e1e;
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(255 255 255 / 0.05);
+    padding: 20px;
+    flex: 1;
+    height: 400px;
+  }
+
+  .right-column {
+    flex: 0 0 400px;
+    background: #1e1e1e;
+    border-radius: 12px;
+    box-shadow: 0 0 15px rgba(255 255 255 / 0.03);
+    padding: 30px;
+    height: calc(300px * 3 + 100px); /* height for 3 rows + gaps */
+    overflow-y: auto;
+  }
+
+  h3 {
+    margin-top: 0;
+    color: #ffffff;
+  }
+
+  canvas {
+    background-color: #1e1e1e;
+    border-radius: 8px;
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .container {
+      flex-direction: column;
+    }
+    .right-column {
+      height: auto;
+      width: 100%;
+      margin-top: 30px;
+      flex: none;
+    }
+    .chart-row {
+      flex-direction: column;
+    }
+    .box {
+      height: 400px;
+      width: 200%;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="content-container">
+  <div class="container">
+    <div class="charts-container">
+      <div class="chart-row">
+        <div class="box" id="boxA">
+          <h3>(A) PC1 Mode During COVID Period (2020-2024)</h3>
+          <canvas id="chartA"></canvas>
+        </div>
+        <div class="box" id="boxB">
+          <h3>(B) PC2 Mode During COVID with Temperature</h3>
+          <canvas id="chartB"></canvas>
+        </div>
+      </div>
+<div class="chart-row">
+  <div class="box" id="boxC">
+    <h3>(C) Monthly COVID-19 Deaths</h3>
+    <canvas id="chartC"></canvas>
+  </div>
+  <div class="box" id="boxD">
+    <h3>(D) Yearly Recovered Cases Trend (2019–2023)</h3>
+    <canvas id="chartD"></canvas>
+  </div>
+</div>
+<div class="chart-row">
+  <div class="box" id="boxE">
+    <h3>(E) COVID-19 Case Distribution</h3>
+    <canvas id="chartE"></canvas>
+  </div>
+  <div class="box" id="boxF">
+    <h3>(F) Healthcare System COVID Response Analysis</h3>
+    <canvas id="chartF"></canvas>
+  </div>
+</div>
+
+      </div>
+    </div>
+
+    <div class="right-column">
+      <h3>Terms Explanation</h3>
+      <p><strong>PC1 (Principal Component 1):</strong> Represents major trends during the COVID period...</p>
+      <p><strong>PC2 (Principal Component 2):</strong> Reflects seasonal changes...</p>
+      <p><strong>Temperature (°C):</strong> Visualizes seasonality in demand...</p>
+      <p>🟩 (C) Monthly COVID-19 Deaths
+
+This chart shows how the number of deaths due to COVID-19 changed from January to May.
+It helps visualize the trend of fatalities over the months — for example, a spike might indicate a new wave or a drop might suggest better treatment and control measures.
+Insight:
+
+A decline over time indicates improved medical response or vaccination impact.
+
+A sudden rise may show the emergence of a new variant or reduced restrictions.
+
+      <p>🟧 (D) Yearly Recovered Cases Trend (2019–2023)
+
+This line chart tracks the total number of recovered cases each year since the pandemic began.
+It provides a long-term view of recovery progress and health system effectiveness.
+Insight:
+
+Steady growth in recoveries from 2020 onward shows enhanced immunity and medical care.
+
+A dip in any year could signal a severe outbreak or delayed reporting.</p>
+
+<p>🟪 (E) COVID-19 Case Distribution</p>
+
+This pie chart represents the overall proportion of cases divided into categories such as:
+
+<p>🟥 Deaths (20%)</p>
+
+<p>🟦 Recovered (60%)</p>
+
+🟨 Active cases (20%)</p>
+<p>It helps quickly understand the overall pandemic status.
+Insight:
+
+A large recovered segment means the situation is stabilizing.
+
+A big active portion suggests ongoing transmission.</p>
+
+<p>🟦 (F) Healthcare System COVID Response Analysis</p>
+
+<p>This radar chart compares multiple performance factors of a healthcare system’s COVID response — such as:
+
+Speed (testing and vaccination rollout)
+
+Strength (hospital capacity)
+
+Flexibility (adapting to new variants)
+
+Vaccination Coverage
+
+Public Awareness
+Insight:
+
+A balanced, outward-spread shape means strong, well-rounded performance.</p>
+
+Sharp inward dips highlight areas needing improvement.</p>
+    </div>
+  </div>
+</div>
+    <div class="back-button" style="text-align:center; margin: 40px 0;">
+      <a href="index.html"
+         style="display:inline-block; padding:12px 28px; background:#2563eb;
+                color:white; text-decoration:none; border-radius:8px;
+                font-size:16px; transition:0.3s;">
+        ← Back to Home
+      </a>
+    </div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  // Chart A example (line)
+  new Chart(document.getElementById('chartA').getContext('2d'), {
+    type: 'line',
+    data: {
+      labels: ['2020', '2021', '2022', '2023', '2024'],
+      datasets: [{
+        label: 'PC1 Score',
+        data: [0.05, 0.10, 0.15, 0.12, 0.10],
+        borderColor: 'rgba(255, 99, 132, 0.8)',
+        backgroundColor: 'rgba(255, 99, 132, 0.3)',
+        fill: false,
+        tension: 0.3,
+        pointRadius: 4,
+      }]
+    },
+    options: {responsive: true, scales: {y: {beginAtZero:true}, x: {}}}
+  });
+
+  // Chart B example (line with 2 datasets)
+  new Chart(document.getElementById('chartB').getContext('2d'), {
+    data: {
+      labels: ['2020', '2021', '2022', '2023', '2024'],
+      datasets: [
+        {
+          type: 'line',
+          label: 'PC2 Score',
+          data: [0.10, 0.15, 0.10, 0.07, 0.05],
+          borderColor: 'rgba(123, 179, 255, 0.9)',
+          fill: false,
+          yAxisID: 'y',
+          tension: 0.3,
+          pointRadius: 4,
+        },
+        {
+          type: 'line',
+          label: 'Temperature (°C)',
+          data: [14.5, 16.8, 15.9, 15.6, 15.2],
+          borderColor: 'rgba(255, 215, 0, 0.9)',
+          fill: false,
+          yAxisID: 'y1',
+          tension: 0.3,
+          pointRadius: 4,
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      scales: {
+        y: {type:'linear', position:'left', beginAtZero:true, max: 0.2},
+        y1: {type:'linear', position:'right', beginAtZero:false, min:14, max:18, grid:{drawOnChartArea:false}},
+        x: {}
+      }
+    }
+  });
+
+  // Chart C placeholder
+  new Chart(document.getElementById('chartC').getContext('2d'), {
+    type: 'bar',
+    data: {
+      labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May'],
+      datasets: [{
+        label: 'Chart C Data',
+        data: [10, 15, 7, 12, 14],
+        backgroundColor: 'rgba(100, 255, 100, 0.7)'
+      }]
+    },
+    options: {responsive: true, scales: {y: {beginAtZero: true}, x: {}}}
+  });
+
+  // Chart D placeholder
+  new Chart(document.getElementById('chartD').getContext('2d'), {
+    type: 'line',
+    data: {
+      labels: ['2019', '2020', '2021', '2022', '2023'],
+      datasets: [{
+        label: 'Chart D Data',
+        data: [3, 7, 5, 8, 6],
+        borderColor: 'rgba(255, 165, 0, 0.8)',
+        fill: true,
+        tension: 0.2
+      }]
+    },
+    options: {responsive: true, scales: {y: {beginAtZero: true}, x: {}}}
+  });
+
+  // Chart E placeholder (pie)
+  new Chart(document.getElementById('chartE').getContext('2d'), {
+    type: 'pie',
+    data: {
+      labels: ['A', 'B', 'C'],
+      datasets: [{
+        label: 'Chart E Data',
+        data: [12, 19, 7],
+        backgroundColor: [
+          'rgba(255, 99, 132, 0.7)',
+          'rgba(54, 162, 235, 0.7)',
+          'rgba(255, 206, 86, 0.7)'
+        ]
+      }]
+    },
+    options: {responsive: true}
+  });
+
+  // Chart F placeholder (radar)
+  new Chart(document.getElementById('chartF').getContext('2d'), {
+    type: 'radar',
+    data: {
+      labels: ['Speed', 'Strength', 'Agility', 'Endurance', 'Flexibility'],
+      datasets: [{
+        label: 'Chart F Data',
+        data: [65, 59, 90, 81, 56],
+        backgroundColor: 'rgba(153, 102, 255, 0.4)',
+        borderColor: 'rgba(153, 102, 255, 1)'
+      }]
+    },
+    options: {responsive: true}
+  });
+</script>
+
+</body>
+</html>

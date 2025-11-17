@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>COVID-19 Articles</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #e5e7eb;
+      min-height: 100vh;
+    }
+
+    header {
+      background: rgba(15, 23, 42, 0.95);
+      padding: 20px 40px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      color: #fbbf24;
+      font-size: 1.6rem;
+      letter-spacing: 1px;
+    }
+
+    nav a {
+      color: #e5e7eb;
+      margin-left: 20px;
+      text-decoration: none;
+      font-size: 0.95rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: background 0.2s, color 0.2s, transform 0.1s;
+    }
+
+    nav a:hover {
+      background: #fbbf24;
+      color: #111827;
+      transform: translateY(-1px);
+    }
+
+    main {
+      max-width: 1000px;
+      margin: 30px auto 40px;
+      padding: 0 16px 40px;
+    }
+
+    .card {
+      background: rgba(15, 23, 42, 0.95);
+      border-radius: 16px;
+      padding: 24px 24px 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      backdrop-filter: blur(6px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.16), transparent 55%),
+                  radial-gradient(circle at bottom right, rgba(251, 191, 36, 0.2), transparent 55%);
+      opacity: 0.75;
+      pointer-events: none;
+    }
+
+    .card-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    h2 {
+      font-size: 1.6rem;
+      margin-bottom: 10px;
+      color: #fbbf24;
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      margin: 18px 0 8px;
+      color: #38bdf8;
+    }
+
+    p {
+      margin-bottom: 8px;
+      color: #e5e7eb;
+    }
+
+    ul {
+      margin-left: 20px;
+      margin-bottom: 8px;
+    }
+
+    li {
+      margin-bottom: 4px;
+    }
+
+    footer {
+      text-align: center;
+      color: #9ca3af;
+      font-size: 0.85rem;
+      margin-bottom: 20px;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(15, 118, 110, 0.2);
+      color: #a7f3d0;
+      border: 1px solid rgba(45, 212, 191, 0.6);
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .image-wrapper {
+      margin: 14px 0 10px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+    }
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 24px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            white-space: nowrap;}
+
+        .back-button:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.6);
+            transform: translateY(-2px);}
+
+    .image-wrapper img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    /* Change these width/height values to resize ALL article images */
+    .article-img {
+      width: 660px;
+      height: 480px;
+      object-fit: cover;
+    }
+
+    .card-body {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      margin-top: 10px;
+    }
+
+    .card-text {
+      flex: 2;
+    }
+
+    .card-media {
+      flex: 1.3;
+      max-width: 260px;
+    }
+
+    .impact-row {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      margin-top: 12px;
+    }
+
+    .impact-text {
+      flex: 2;
+    }
+
+    .impact-media {
+      flex: 1.1;
+      max-width: 230px;
+    }
+
+    @media (max-width: 768px) {
+      .card-body,
+      .impact-row {
+        flex-direction: column;
+      }
+      .card-media,
+      .impact-media {
+        max-width: 100%;
+      }
+    }
+
+    @media (max-width: 640px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+      nav a {
+        margin-left: 0;
+        margin-right: 10px;
+      }
+    }
+</style>
+</head>
+<body>
+  <header>
+    <h1>COVID-19 Information Articles</h1>
+    <nav>
+      <a href="#covid-articles">Articles</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="covid-articles" class="card">
+      <div class="card-inner">
+        <span class="tag">Articles</span>
+        <h2>COVID-19 Articles & Reports</h2>
+
+        <section id="article1">
+          <h2>Global COVID-19 Impact Report (2020–2023)</h2>
+          <p>COVID-19 emerged in late 2019 and quickly spread across the world, creating an unprecedented global health crisis. Over the course of three years, the virus affected millions of lives, disrupted economies, and changed the way communities function.</p>
+
+          <div class="impact-row">
+            <div class="impact-text">
+              <h3>Health Impact</h3>
+              <ul>
+                <li>More than 760 million confirmed cases globally</li>
+                <li>Millions of reported deaths</li>
+                <li>Severe pressure on healthcare systems</li>
+                <li>Increased cases of long-term post-COVID symptoms</li>
+              </ul>
+
+              <h3>Economic Impact</h3>
+              <ul>
+                <li>Global lockdowns slowed down industrial activity</li>
+                <li>Travel, tourism, and small businesses were heavily affected</li>
+                <li>Rise in unemployment during early stages of the pandemic</li>
+                <li>Governments introduced economic support packages</li>
+              </ul>
+
+              <h3>Social Impact</h3>
+              <ul>
+                <li>Online education and remote work became widespread</li>
+                <li>Mental health challenges increased due to isolation</li>
+                <li>Rise in digital communication and online services</li>
+              </ul>
+            </div>
+          </div>
+
+          <p><strong>Conclusion:</strong> The pandemic highlighted the importance of global coordination, strong healthcare systems, and reliable information. While the world continues to recover, COVID-19 has reshaped long-term public health practices.</p>
+        </section>
+
+        <section id="article2">
+          <h2>India's COVID-19 Situation Report</h2>
+          <p>India faced one of the largest outbreaks of COVID-19, with multiple waves impacting the population. The second wave in 2021 was particularly severe due to the rapid spread of the Delta variant.</p>
+
+          <div class="impact-row">
+            <div class="impact-text">
+              <h3>Case Trends</h3>
+              <ul>
+                <li>First wave (2020): Slow but steady spread</li>
+                <li>Second wave (2021): Sharp spike in cases and hospitalizations</li>
+                <li>Third wave (2022): Driven by Omicron variant, milder but highly transmissible</li>
+              </ul>
+
+              <h3>Vaccination Progress</h3>
+              <ul>
+                <li>India launched one of the world’s largest vaccination programs</li>
+                <li>Over 2 billion vaccine doses administered</li>
+                <li>Vaccines like Covishield, Covaxin, and Sputnik V were used</li>
+              </ul>
+
+              <h3>Key Challenges</h3>
+              <ul>
+                <li>Oxygen shortages in hospitals during the second wave</li>
+                <li>Misinformation and fear among the public</li>
+                <li>Economic impact on low-income groups</li>
+              </ul>
+
+              <h3>Positive Developments</h3>
+              <ul>
+                <li>Improved healthcare capacity</li>
+                <li>Fast vaccine rollout</li>
+                <li>Increased awareness of hygiene and disease prevention</li>
+              </ul>
+            </div>
+          </div>
+
+          <p><strong>Conclusion:</strong> India’s journey through COVID-19 has been challenging but has resulted in stronger health infrastructure and better preparedness for future outbreaks.</p>
+        </section>
+
+        <section id="article3">
+          <h2>How COVID-19 Changed Daily Life</h2>
+          <p>COVID-19 changed everyday routines across the world. From work to education to personal habits, the pandemic reshaped societies in many lasting ways.</p>
+
+          <div class="impact-row">
+            <div class="impact-text">
+              <h3>Work & Education</h3>
+              <ul>
+                <li>Remote working became normal for many companies</li>
+                <li>Schools adopted online learning through apps and virtual platforms</li>
+                <li>Increase in digital skills and e-learning adoption</li>
+              </ul>
+
+              <h3>Health Behavior Changes</h3>
+              <ul>
+                <li>Masks, sanitizers, and social distancing became daily habits</li>
+                <li>Telemedicine gained popularity</li>
+                <li>People became more aware of personal hygiene and immunity</li>
+              </ul>
+
+              <h3>Technology & Innovation</h3>
+              <ul>
+                <li>Rise of digital payments and contactless services</li>
+                <li>Rapid growth in home delivery and online shopping</li>
+                <li>Government apps like Aarogya Setu helped track COVID exposure</li>
+              </ul>
+
+              <h3>Mental Health</h3>
+              <ul>
+                <li>Many experienced stress, anxiety, and isolation</li>
+                <li>Communities and organizations introduced support programs</li>
+              </ul>
+
+              <h3>Long-Term Changes</h3>
+              <ul>
+                <li>Hybrid work culture</li>
+                <li>Permanent improvements in cleanliness and public health</li>
+                <li>Increased reliance on digital tools</li>
+              </ul>
+            </div>
+          </div>
+
+          <p><strong>Conclusion:</strong> COVID-19 transformed how people work, learn, travel, and interact. Many of these changes will continue to influence daily life even after the pandemic.</p>
+        </section>
+        <a href="index.html" class="back-button">◀ Back to home</a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    &copy; 2025 COVID-19 Information Hub. For educational purposes only.
+  </footer>
+</body>
+</html>

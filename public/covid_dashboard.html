@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>COVID-19 India — Live Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+  <style>
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: #0d0d0d;
+      color: #e0e0e0;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+    header {
+      text-align: center;
+      padding: 30px 20px;
+      background: linear-gradient(135deg, #673ab7, #512da8, #311b92);
+      color: #fff;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.6);
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2.2rem;
+      letter-spacing: 1px;
+    }
+    header p {
+      font-size: 1rem;
+      opacity: 0.9;
+    }
+    .cards {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 30px 10px;
+      gap: 20px;
+    }
+    .card {
+      flex: 1 1 200px;
+      background: linear-gradient(135deg, #1f1f1f, #2c2c2c);
+      margin: 10px;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.6);
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 6px 25px rgba(103, 58, 183, 0.7);
+    }
+    .card h3 {
+      font-weight: 500;
+      color: #9fa8da;
+    }
+    .card h2 {
+      font-size: 1.8rem;
+      margin: 10px 0;
+      color: #fff;
+    }
+    .charts {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin: 30px 20px;
+      gap: 20px;
+    }
+    .chart-container {
+      flex: 1 1 400px;
+      background: #1c1c1c;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+      transition: all 0.3s ease;
+    }
+    .chart-container:hover {
+      box-shadow: 0 6px 25px rgba(52, 152, 219, 0.6);
+    }
+    h3 {
+      margin-bottom: 15px;
+      color: #bb86fc;
+      text-align: center;
+    }
+    canvas {
+      width: 100% !important;
+      height: auto !important;
+    }
+    .bottom-button {
+      text-align: center;
+      margin: 30px;
+    }
+    .bottom-button button {
+      padding: 12px 25px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #673ab7, #512da8);
+      color: white;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .bottom-button button:hover {
+      background: linear-gradient(135deg, #7e57c2, #5e35b1);
+      transform: scale(1.05);
+    }
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: #1a1a1a;
+      color: #aaa;
+      font-size: 0.9rem;
+      letter-spacing: 0.5px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>COVID-19 India — Live Dashboard</h1>
+    <p>National and State-wise Statistics (Data till 2024)</p>
+  </header>
+
+  <section class="cards">
+    <div class="card">
+      <h3>Total Cases</h3>
+      <h2 id="total">—</h2>
+    </div>
+    <div class="card">
+      <h3>Active</h3>
+      <h2 id="active">—</h2>
+    </div>
+    <div class="card">
+      <h3>Recovered</h3>
+      <h2 id="recovered">—</h2>
+    </div>
+    <div class="card">
+      <h3>Deaths</h3>
+      <h2 id="deaths">—</h2>
+    </div>
+  </section>
+
+  <section class="charts">
+    <div class="chart-container">
+      <h3>National Distribution</h3>
+      <canvas id="nationalChart"></canvas>
+    </div>
+    <div class="chart-container">
+      <h3>State-wise Cases</h3>
+      <canvas id="stateChart"></canvas>
+    </div>
+  </section>
+
+  <div class="bottom-button">
+    <button onclick="window.location.href='index.html'">Go to Home</button>
+  </div>
+
+  <footer>
+    📊 Data source: Manual entry (final till 2024)
+  </footer>
+
+<script>
+const $ = id => document.getElementById(id);
+function formatNumber(n) {
+  return Number(n).toLocaleString("en-IN");
+}
+
+let nationalChart = null;
+let stateChart = null;
+
+// 🟢 Manual COVID Data for all Indian states
+const data = {
+  national: { total: 44989234, recovered: 44123000, deceased: 532000, active: 364234 },
+  states: {
+    "Andhra Pradesh": { total: 2000000, recovered: 1950000, deaths: 14000, active: 49000 },
+    "Arunachal Pradesh": { total: 40000, recovered: 39000, deaths: 500, active: 500 },
+    "Assam": { total: 700000, recovered: 680000, deaths: 5500, active: 14500 },
+    "Bihar": { total: 1200000, recovered: 1185000, deaths: 12000, active: 5000 },
+    "Chhattisgarh": { total: 600000, recovered: 590000, deaths: 5000, active: 5000 },
+    "Goa": { total: 120000, recovered: 118000, deaths: 2000, active: 0 },
+    "Gujarat": { total: 1300000, recovered: 1275000, deaths: 11000, active: 15000 },
+    "Haryana": { total: 750000, recovered: 740000, deaths: 6000, active: -1000 },
+    "Himachal Pradesh": { total: 250000, recovered: 245000, deaths: 4000, active: 1000 },
+    "Jharkhand": { total: 480000, recovered: 470000, deaths: 8000, active: 0 },
+    "Karnataka": { total: 5204000, recovered: 5150000, deaths: 44000, active: 24000 },
+    "Kerala": { total: 6904300, recovered: 6820000, deaths: 75000, active: 74300 },
+    "Madhya Pradesh": { total: 950000, recovered: 940000, deaths: 9000, active: 1000 },
+    "Maharashtra": { total: 7843210, recovered: 7712300, deaths: 148000, active: 5260 },
+    "Manipur": { total: 120000, recovered: 115000, deaths: 2000, active: 3000 },
+    "Meghalaya": { total: 70000, recovered: 68000, deaths: 1000, active: 0 },
+    "Mizoram": { total: 40000, recovered: 39000, deaths: 500, active: 500 },
+    "Nagaland": { total: 50000, recovered: 49000, deaths: 500, active: 500 },
+    "Odisha": { total: 900000, recovered: 890000, deaths: 8000, active: 2000 },
+    "Punjab": { total: 800000, recovered: 790000, deaths: 10000, active: 0 },
+    "Rajasthan": { total: 1380000, recovered: 1365000, deaths: 10000, active: 5000 },
+    "Sikkim": { total: 20000, recovered: 19500, deaths: 300, active: 200 },
+    "Tamil Nadu": { total: 4802000, recovered: 4760000, deaths: 38000, active: 20000 },
+    "Telangana": { total: 650000, recovered: 640000, deaths: 5000, active: 0 },
+    "Tripura": { total: 100000, recovered: 98000, deaths: 2000, active: 0 },
+    "Uttar Pradesh": { total: 1710000, recovered: 1680000, deaths: 22000, active: 1000 },
+    "Uttarakhand": { total: 300000, recovered: 295000, deaths: 4000, active: 1000 },
+    "West Bengal": { total: 2100000, recovered: 2070000, deaths: 21000, active: 2000 },
+    "Delhi": { total: 4110000, recovered: 4080000, deaths: 27000, active: 4000 },
+    "Jammu & Kashmir": { total: 450000, recovered: 440000, deaths: 5000, active: 0 },
+    "Ladakh": { total: 10000, recovered: 9800, deaths: 200, active: 0 }
+  }
+};
+
+function updateStatsCards(national) {
+  $("total").textContent = formatNumber(national.total);
+  $("recovered").textContent = formatNumber(national.recovered);
+  $("deaths").textContent = formatNumber(national.deceased);
+  $("active").textContent = formatNumber(national.active);
+}
+
+// ✅ Enhanced National Chart
+function createNationalChart(national) {
+  const ctx = $("nationalChart").getContext("2d");
+  if (nationalChart) nationalChart.destroy();
+
+  // Gradient colors
+  const gradientActive = ctx.createLinearGradient(0,0,0,400);
+  gradientActive.addColorStop(0, "#f39c12");
+  gradientActive.addColorStop(1, "#f1c40f");
+
+  const gradientRecovered = ctx.createLinearGradient(0,0,0,400);
+  gradientRecovered.addColorStop(0, "#2ecc71");
+  gradientRecovered.addColorStop(1, "#27ae60");
+
+  const gradientDeaths = ctx.createLinearGradient(0,0,0,400);
+  gradientDeaths.addColorStop(0, "#e74c3c");
+  gradientDeaths.addColorStop(1, "#c0392b");
+
+  nationalChart = new Chart(ctx, {
+    type: "doughnut",
+    data: {
+      labels: ["Active", "Recovered", "Deaths"],
+      datasets: [{
+        data: [national.active, national.recovered, national.deceased],
+        backgroundColor: [gradientActive, gradientRecovered, gradientDeaths],
+        borderColor: ["#e67e22","#27ae60","#c0392b"],
+        borderWidth: 2,
+        hoverOffset: 20,
+        spacing: 5
+      }]
+    },
+    options: {
+      responsive: true,
+      cutout: '50%',
+      plugins: {
+        legend: { position: 'bottom', labels: { color: '#fff', font: { size: 14 } } },
+        datalabels: {
+          color: '#fff',
+          font: { weight: 'bold', size: 14 },
+          formatter: (value, ctx) => {
+            const total = ctx.chart.data.datasets[0].data.reduce((a,b)=>a+b,0);
+            return ((value/total)*100).toFixed(1)+'%';
+          }
+        },
+        tooltip: {
+          enabled: true,
+          callbacks: {
+            label: function(context) {
+              return context.label + ': ' + formatNumber(context.raw);
+            }
+          }
+        }
+      },
+      animation: { animateScale: true, animateRotate: true, duration: 1500, easing: 'easeOutBounce' }
+    },
+    plugins: [ChartDataLabels]
+  });
+}
+
+function createStateChart(states) {
+  const labels = [];
+  const totals = [];
+  const sortedStates = Object.entries(states).sort((a,b)=>b[1].total - a[1].total);
+  for (const [name, st] of sortedStates) { labels.push(name); totals.push(st.total); }
+  const ctx = $("stateChart").getContext("2d");
+  if (stateChart) stateChart.destroy();
+  stateChart = new Chart(ctx, {
+    type: "bar",
+    data: {
+      labels: labels,
+      datasets: [{
+        label: "Total Cases",
+        data: totals,
+        backgroundColor: labels.map((_, i)=>["#3498db","#9b59b6","#e67e22","#1abc9c","#e74c3c"][i%5]),
+        borderRadius: 6
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { display: false } },
+      scales: { x:{ticks:{color:'#ccc'}}, y:{ticks:{color:'#ccc'}} },
+      animation: { duration: 1500, easing: "easeOutBounce" }
+    }
+  });
+}
+
+function refreshDashboard() {
+  updateStatsCards(data.national);
+  createNationalChart(data.national);
+  createStateChart(data.states);
+}
+
+document.addEventListener("DOMContentLoaded", refreshDashboard);
+</script>
+
+</body>
+</html>

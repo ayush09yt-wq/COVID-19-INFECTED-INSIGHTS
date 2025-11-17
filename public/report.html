@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coronavirus disease (COVID-19) Epidemiological Reports</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #e0e0e0;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1a2e 50%, #16213e 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            max-width: 1600px;
+            margin: 0 auto;
+            gap: 25px;
+            padding: 30px;
+        }
+
+        /* Header Section */
+        .header-section {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-content {
+            flex: 1;
+        }
+
+        .page-title {
+            color: #ffffff;
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .page-subtitle {
+            color: #bfdbfe;
+            font-size: 24px;
+            font-weight: 500;
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 24px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .back-button:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.5);
+            transform: translateX(-5px);
+        }
+        /* Main Grid Layout */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 25px;
+        }
+
+        /* Left Sidebar */
+        .sidebar-left {
+            background: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(100, 116, 139, 0.3);
+            height: fit-content;
+            position: sticky;
+            top: 30px;
+        }
+
+        .sidebar-header {
+            padding: 15px;
+            margin-bottom: 20px;
+            color: #94a3b8;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid rgba(100, 116, 139, 0.3);
+        }
+
+        .sidebar-header::before {
+            content: "‹";
+            margin-right: 10px;
+            font-size: 24px;
+            color: #60a5fa;
+        }
+
+        .menu-item {
+            margin-bottom: 8px;
+        }
+
+        .menu-button {
+            width: 100%;
+            padding: 14px 18px;
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: white;
+            border: none;
+            cursor: pointer;
+            text-align: left;
+            font-size: 15px;
+            font-weight: 500;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+
+        .menu-button:hover {
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            transform: translateX(5px);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.5);
+        }
+
+        .menu-button.inactive {
+            background: rgba(51, 65, 85, 0.6);
+            color: #94a3b8;
+            box-shadow: none;
+        }
+
+        .menu-button.inactive:hover {
+            background: rgba(71, 85, 105, 0.8);
+            transform: translateX(3px);
+        }
+
+        .menu-button::after {
+            content: "⌄";
+            font-size: 18px;
+            transition: transform 0.3s ease;
+        }
+
+        .menu-button.active::after {
+            transform: rotate(180deg);
+        }
+
+        .submenu {
+            display: none;
+            padding: 12px 20px;
+            background: rgba(15, 23, 42, 0.6);
+            border-left: 3px solid #3b82f6;
+            margin-top: 8px;
+            border-radius: 8px;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .submenu.active {
+            display: block;
+        }
+
+        .submenu-item {
+            padding: 10px 8px;
+            color: #93c5fd;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.2s ease;
+            border-radius: 6px;
+        }
+
+        .submenu-item:hover {
+            background: rgba(59, 130, 246, 0.2);
+            color: #ffffff;
+            padding-left: 16px;
+        }
+
+        /* Right Content Area */
+        .content-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        /* Main Content Cards */
+        .content-card {
+            background: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(100, 116, 139, 0.3);
+        }
+
+        .content-text {
+            margin-bottom: 20px;
+            color: #cbd5e1;
+            font-size: 16px;
+            line-height: 1.7;
+        }
+
+        .content-text a {
+            color: #60a5fa;
+            text-decoration: none;
+            border-bottom: 1px solid #60a5fa;
+            transition: all 0.3s ease;
+        }
+
+        .content-text a:hover {
+            color: #93c5fd;
+            border-bottom-color: #93c5fd;
+        }
+
+        .section-heading {
+            color: #ffffff;
+            font-size: 24px;
+            font-weight: 700;
+            margin: 30px 0 20px 0;
+            padding-bottom: 12px;
+            border-bottom: 2px solid rgba(59, 130, 246, 0.5);
+            display: flex;
+            align-items: center;
+        }
+
+        .section-heading::before {
+            content: "";
+            width: 4px;
+            height: 24px;
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            margin-right: 12px;
+            border-radius: 2px;
+        }
+
+        /* Report Items */
+        .report-item {
+            padding: 20px;
+            background: rgba(15, 23, 42, 0.5);
+            border-radius: 12px;
+            margin-bottom: 15px;
+            border-left: 4px solid #3b82f6;
+            transition: all 0.3s ease;
+        }
+
+        .report-item.collapsed {
+            display: none;
+        }
+
+        .report-item:hover {
+            background: rgba(30, 41, 59, 0.8);
+            transform: translateX(8px);
+            box-shadow: 0 4px 20px rgba(59, 130, 246, 0.3);
+        }
+
+        .report-date {
+            color: #94a3b8;
+            font-size: 13px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .report-title {
+            color: #93c5fd;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .report-title:hover {
+            color: #bfdbfe;
+        }
+
+        /* Info Boxes Grid */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 6px 24px rgba(30, 58, 138, 0.4);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .info-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 32px rgba(30, 58, 138, 0.6);
+        }
+
+        .info-box h3 {
+            font-size: 18px;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+
+        .info-box a {
+            color: #bfdbfe;
+            text-decoration: none;
+            display: block;
+            margin-top: 10px;
+            padding: 8px 0;
+            border-bottom: 1px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .info-box a:hover {
+            color: #ffffff;
+            border-bottom-color: #bfdbfe;
+            padding-left: 10px;
+        }
+
+        /* Upload Section */
+        .upload-section {
+            background: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(100, 116, 139, 0.3);
+        }
+
+        .upload-section h3 {
+            color: #ffffff;
+            margin-bottom: 20px;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        .upload-section h3::before {
+            content: "📁";
+            margin-right: 10px;
+            font-size: 24px;
+        }
+
+        .file-input-wrapper {
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        input[type="file"] {
+            width: 100%;
+            padding: 14px;
+            border: 2px dashed rgba(59, 130, 246, 0.5);
+            border-radius: 10px;
+            cursor: pointer;
+            background: rgba(15, 23, 42, 0.5);
+            color: #93c5fd;
+            transition: all 0.3s ease;
+        }
+
+        input[type="file"]:hover {
+            border-color: #3b82f6;
+            background: rgba(30, 41, 59, 0.8);
+        }
+
+        .upload-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+
+        .upload-btn:hover {
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.5);
+        }
+
+        .uploaded-files {
+            margin-top: 25px;
+        }
+
+        .uploaded-files h4 {
+            color: #ffffff;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .uploaded-file-item {
+            padding: 14px;
+            background: rgba(15, 23, 42, 0.6);
+            margin-bottom: 10px;
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(100, 116, 139, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .uploaded-file-item:hover {
+            background: rgba(30, 41, 59, 0.8);
+            border-color: rgba(59, 130, 246, 0.5);
+            transform: translateX(5px);
+        }
+
+        .delete-btn {
+            background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+            color: white;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .delete-btn:hover {
+            background: linear-gradient(135deg, #b91c1c 0%, #7f1d1d 100%);
+            transform: scale(1.05);
+        }
+
+        /* PDF Viewer Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.95);
+            backdrop-filter: blur(10px);
+        }
+
+        .modal.active {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            width: 90%;
+            height: 90%;
+            border-radius: 16px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+            border: 1px solid rgba(100, 116, 139, 0.3);
+        }
+
+        .modal-header {
+            padding: 20px 30px;
+            background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+            color: white;
+            border-radius: 16px 16px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(59, 130, 246, 0.3);
+        }
+
+        .close-modal {
+            background: rgba(239, 68, 68, 0.2);
+            border: 1px solid rgba(239, 68, 68, 0.4);
+            color: white;
+            font-size: 28px;
+            cursor: pointer;
+            line-height: 1;
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .close-modal:hover {
+            background: rgba(239, 68, 68, 0.4);
+            transform: rotate(90deg);
+        }
+
+        .pdf-viewer {
+            flex: 1;
+            width: 100%;
+            border: none;
+            background: #0f172a;
+        }
+
+        @media (max-width: 1200px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar-left {
+                position: static;
+            }
+            
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <div class="header-section">
+            <div class="header-content">
+                <h1 class="page-title">Coronavirus disease (COVID-19) Epidemiological</h1>
+                <h2 class="page-subtitle">Updates and Monthly Operational Updates</h2>
+            </div>
+            <a href="dashboard.html" class="back-button">Back to Dashboard</a>
+        </div>
+
+        <!-- Main Grid Layout -->
+        <div class="main-grid">
+            <!-- Left Sidebar -->
+            <div class="sidebar-left">
+                <div class="sidebar-header">
+                    Coronavirus disease (COVID-19)
+                </div>
+                
+                <div class="menu-item">
+                    <button class="menu-button" onclick="toggleMenu('situation-reports')">
+                        Situation reports
+                    </button>
+                    <div id="situation-reports" class="submenu">
+                        <div class="submenu-item" onclick="showReport('Epidemiological Update - March 2025')">Epidemiological updates</div>
+                        <div class="submenu-item" onclick="showReport('Monthly Operational Update - March 2025')">Monthly operational updates</div>
+                        <div class="submenu-item" onclick="showReport('Weekly Update - March 2025')">Weekly updates</div>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <button class="menu-button inactive" onclick="toggleMenu('media-resources')">
+                        Media resources
+                    </button>
+                    <div id="media-resources" class="submenu">
+                        <div class="submenu-item" onclick="showReport('Press Release - COVID-19 Response')">Press releases</div>
+                        <div class="submenu-item" onclick="showReport('Infographic - Prevention Guidelines')">Infographics</div>
+                        <div class="submenu-item" onclick="showReport('Video - Vaccination Campaign')">Videos</div>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <button class="menu-button inactive" onclick="toggleMenu('advice-public')">
+                        Advice for the public
+                    </button>
+                    <div id="advice-public" class="submenu">
+                        <div class="submenu-item" onclick="showReport('Prevention Guidelines')">Prevention guidelines</div>
+                        <div class="submenu-item" onclick="showReport('Vaccination Information')">Vaccination information</div>
+                        <div class="submenu-item" onclick="showReport('Travel Advice')">Travel advice</div>
+                        <div class="submenu-item" onclick="showReport('FAQs')">Frequently asked questions</div>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <button class="menu-button inactive" onclick="toggleMenu('technical-guidance')">
+                        Technical guidance
+                    </button>
+                    <div id="technical-guidance" class="submenu">
+                        <div class="submenu-item" onclick="showReport('Clinical Management')">Clinical management</div>
+                        <div class="submenu-item" onclick="showReport('Laboratory Testing')">Laboratory testing</div>
+                        <div class="submenu-item" onclick="showReport('Infection Prevention')">Infection prevention and control</div>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <button class="menu-button inactive" onclick="scrollToTravelAdvice()">
+                        Travel advice
+                    </button>
+                </div>
+
+                <div class="menu-item">
+                    <button class="menu-button inactive" onclick="toggleMenu('donors-partners')">
+                        Donors and partners
+                    </button>
+                </div>
+
+                <div class="menu-item">
+                    <button class="menu-button inactive" onclick="toggleMenu('training')">
+                        Training & Exercises
+                    </button>
+                </div>
+
+                <div class="menu-item">
+                    <button class="menu-button inactive">
+                        COVID-19 Response Fund
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right Content Area -->
+            <div class="content-wrapper">
+                <!-- Main Content Card -->
+                <div class="content-card">
+                    <p class="content-text">
+                        COVID-19 epidemiological updates will be integrated to WHO COVID-19 Dashboard and 
+                        no longer be provided on this page. For the most recent summaries and data, please 
+                        visit the <a href="#">WHO COVID-19 Dashboard</a>.
+                    </p>
+
+                    <p class="content-text">
+                        The Epidemiological Update provides an overview of the global, regional and country-
+                        level COVID-19 cases and deaths, highlighting key data and trends; as well as other 
+                        pertinent epidemiological information concerning the COVID-19 pandemic.
+                    </p>
+
+                    <p class="content-text">
+                        The COVID-19 Monthly Operational Update reports on WHO and partners' actions in 
+                        response to the pandemic.
+                    </p>
+
+                    <h3 class="section-heading">January - December 2025</h3>
+
+                    <div class="report-item">
+                        <div class="report-date">17 March 2025</div>
+                        <div class="report-title" onclick="showReport('COVID-19 epidemiological update - 12 March 2025')">
+                            COVID-19 epidemiological update – 12 March 2025
+                        </div>
+                    </div>
+
+                    <div class="report-item">
+                        <div class="report-date">13 February 2025</div>
+                        <div class="report-title" onclick="showReport('COVID-19 epidemiological update - 10 February 2025')">
+                            COVID-19 epidemiological update – 10 February 2025
+                        </div>
+                    </div>
+
+                    <div class="report-item">
+                        <div class="report-date">15 January 2025</div>
+                        <div class="report-title" onclick="showReport('COVID-19 monthly operational update - January 2025')">
+                            COVID-19 monthly operational update – January 2025
+                        </div>
+                    </div>
+
+                    <div class="section-heading" style="display:flex;justify-content:space-between;align-items:center;">
+                        <span>WHO COVID-19 situation report PDFs</span>
+                        <button class="btn" id="whoToggleBtn" onclick="toggleWhoReports()" style="padding:6px 10px;font-size:12px;">
+                            <span id="whoToggleIcon">▼</span>
+                        </button>
+                    </div>
+                    <div id="whoPdfList"></div>
+                </div>
+
+                <!-- Info Boxes Grid -->
+                <div class="info-grid">
+                    <div class="info-box">
+                        <h3>Monitoring framework - Global Overview</h3>
+                    </div>
+
+                    <div class="info-box">
+                        <h3>COVID-19 Partners Platform</h3>
+                    </div>
+
+                    <div class="info-box">
+                        <h3>For the latest data and information on COVID-19, please see also</h3>
+                        <a href="#">WHO COVID-19 Dashboard</a>
+                        <a href="#">Interactive timeline on COVID-19</a>
+                    </div>
+                </div>
+
+                <!-- Travel advice section based on WHO guidance -->
+                <div class="content-card" id="travelAdviceSection" style="margin-top:25px;">
+                    <h3 class="section-heading">Travel advice in the context of outbreaks</h3>
+                    <p class="content-text">
+                        The World Health Organization generally advises against implementing broad travel and trade
+                        restrictions during outbreaks when they are not supported by evidence. Such measures are often
+                        ineffective for controlling disease spread and can cause unnecessary harm to affected
+                        communities and economies.
+                    </p>
+                    <p class="content-text">
+                        Countries are encouraged to follow a risk-based approach that focuses on early detection,
+                        investigation, isolation and treatment of cases, as well as clear communication with travelers.
+                        Public health measures at points of entry and transparent sharing of information between
+                        countries are critical to an effective response.
+                    </p>
+                    <p class="content-text">
+                        Travelers should:
+                    </p>
+                    <ul class="content-text" style="margin-left:20px; list-style-type:disc;">
+                        <li>Stay informed about the current outbreak situation and official travel advice from health authorities.</li>
+                        <li>Avoid contact with individuals showing symptoms compatible with the disease and follow hand hygiene and respiratory etiquette.</li>
+                        <li>Seek medical advice promptly if they develop symptoms during or after travel, and share their travel history with health providers.</li>
+                        <li>Follow local guidance at their destination, including any screening, testing or isolation requirements.</li>
+                    </ul>
+                    <p class="content-text">
+                        This summary is inspired by WHO travel advice communications, such as guidance issued for the
+                        Marburg virus disease outbreak in Rwanda, and can be adapted to specific diseases and contexts.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PDF Viewer Modal -->
+    <div id="pdfModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Document Viewer</h3>
+                <button class="close-modal" onclick="closeModal()">&times;</button>
+            </div>
+            <iframe id="pdfViewer" class="pdf-viewer"></iframe>
+        </div>
+    </div>
+
+    <script>
+        // Toggle menu items with animation
+        function toggleMenu(menuId) {
+            const menu = document.getElementById(menuId);
+            const button = menu.previousElementSibling;
+            
+            if (menu.classList.contains('active')) {
+                menu.classList.remove('active');
+                button.classList.remove('active');
+            } else {
+                // Close all other menus
+                document.querySelectorAll('.submenu').forEach(m => {
+                    m.classList.remove('active');
+                    m.previousElementSibling.classList.remove('active');
+                });
+                menu.classList.add('active');
+                button.classList.add('active');
+            }
+        }
+
+        // WHO PDF links (from WHO_COVID19_PDF_Links.txt)
+        const WHO_PDF_LINKS = [
+            "https://www.who.int/docs/default-source/coronaviruse/20200630-covid-19-sitrep-162.pdf?sfvrsn=e00a5466_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200121-sitrep-1-2019-ncov.pdf?sfvrsn=20a99c10_4",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200122-sitrep-2-2019-ncov.pdf?sfvrsn=4d5bcbca_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200123-sitrep-3-2019-ncov.pdf?sfvrsn=d6d23643_8",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200124-sitrep-4-2019-ncov.pdf?sfvrsn=9272d086_8",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200125-sitrep-5-2019-ncov.pdf?sfvrsn=429b143d_8",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200126-sitrep-6-2019--ncov.pdf?sfvrsn=beaeee0c_4",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200127-sitrep-7-2019--ncov.pdf?sfvrsn=98ef79f5_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200128-sitrep-8-ncov-cleared.pdf?sfvrsn=8b671ce5_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200129-sitrep-9-ncov-v2.pdf?sfvrsn=e2c8915_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200130-sitrep-10-ncov.pdf?sfvrsn=d0b2e480_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200131-sitrep-11-ncov.pdf?sfvrsn=de7c0f7_4",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200201-sitrep-12-ncov.pdf?sfvrsn=273c5d35_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200202-sitrep-13-ncov-v3.pdf?sfvrsn=195f4010_6",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200203-sitrep-14-ncov.pdf?sfvrsn=f7347413_4",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200204-sitrep-15-ncov.pdf?sfvrsn=88fe8ad6_4",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200205-sitrep-16-ncov.pdf?sfvrsn=23af287f_4",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200206-sitrep-17-ncov.pdf?sfvrsn=17f0dca_4",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200207-sitrep-18-ncov.pdf?sfvrsn=fa644293_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200208-sitrep-19-ncov.pdf?sfvrsn=6e091ce6_4",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200209-sitrep-20-ncov.pdf?sfvrsn=6f80d1b9_4",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200210-sitrep-21-ncov.pdf?sfvrsn=947679ef_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200211-sitrep-22-ncov.pdf?sfvrsn=fb6d49b1_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200212-sitrep-23-ncov.pdf?sfvrsn=41e9fb78_4",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200213-sitrep-24-covid-19.pdf?sfvrsn=9a7406a4_4",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200214-sitrep-25-covid-19.pdf?sfvrsn=61dda7d_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200215-sitrep-26-covid-19.pdf?sfvrsn=a4cc6787_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200216-sitrep-27-covid-19.pdf?sfvrsn=78c0eb78_4",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200217-sitrep-28-covid-19.pdf?sfvrsn=a19cf2ad_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200218-sitrep-29-covid-19.pdf?sfvrsn=6262de9e_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200219-sitrep-30-covid-19.pdf?sfvrsn=3346b04f_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200220-sitrep-31-covid-19.pdf?sfvrsn=dfd11d24_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200221-sitrep-32-covid-19.pdf?sfvrsn=4802d089_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200222-sitrep-33-covid-19.pdf?sfvrsn=c9585c8f_4",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200223-sitrep-34-covid-19.pdf?sfvrsn=44ff8fd3_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200224-sitrep-35-covid-19.pdf?sfvrsn=1ac4218d_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200225-sitrep-36-covid-19.pdf?sfvrsn=2791b4e0_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200226-sitrep-37-covid-19.pdf?sfvrsn=2146841e_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200227-sitrep-38-covid-19.pdf?sfvrsn=2db7a09b_4",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200228-sitrep-39-covid-19.pdf?sfvrsn=5bbf3e7d_4",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200229-sitrep-40-covid-19.pdf?sfvrsn=849d0665_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200301-sitrep-41-covid-19.pdf?sfvrsn=6768306d_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200302-sitrep-42-covid-19.pdf?sfvrsn=224c1add_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200303-sitrep-43-covid-19.pdf?sfvrsn=76e425ed_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200304-sitrep-44-covid-19.pdf?sfvrsn=93937f92_6",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200305-sitrep-45-covid-19.pdf?sfvrsn=ed2ba78b_4",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200306-sitrep-46-covid-19.pdf?sfvrsn=96b04adf_4",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200307-sitrep-47-covid-19.pdf?sfvrsn=27c364a4_4",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200308-sitrep-48-covid-19.pdf?sfvrsn=16f7ccef_4",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200309-sitrep-49-covid-19.pdf?sfvrsn=70dabe61_4",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200310-sitrep-50-covid-19.pdf?sfvrsn=55e904fb_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200311-sitrep-51-covid-19.pdf?sfvrsn=1ba62e57_10",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200312-sitrep-52-covid-19.pdf?sfvrsn=e2bfc9c0_4",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200313-sitrep-53-covid-19.pdf?sfvrsn=adb3f72_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200314-sitrep-54-covid-19.pdf?sfvrsn=dcd46351_8",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200315-sitrep-55-covid-19.pdf?sfvrsn=33daa5cb_8",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200316-sitrep-56-covid-19.pdf?sfvrsn=9fda7db2_6",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200317-sitrep-57-covid-19.pdf?sfvrsn=a26922f2_4",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200318-sitrep-58-covid-19.pdf?sfvrsn=20876712_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200319-sitrep-59-covid-19.pdf?sfvrsn=c3dcdef9_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200320-sitrep-60-covid-19.pdf?sfvrsn=d2bb4f1f_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200321-sitrep-61-covid-19.pdf?sfvrsn=ce5ca11c_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200322-sitrep-62-covid-19.pdf?sfvrsn=755c76cd_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200323-sitrep-63-covid-19.pdf?sfvrsn=b617302d_4",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200324-sitrep-64-covid-19.pdf?sfvrsn=723b221e_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200325-sitrep-65-covid-19.pdf?sfvrsn=ce13061b_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200326-sitrep-66-covid-19.pdf?sfvrsn=9e5b8b48_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200327-sitrep-67-covid-19.pdf?sfvrsn=b65f68eb_4",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200328-sitrep-68-covid-19.pdf?sfvrsn=384bc74c_8",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200329-sitrep-69-covid-19.pdf?sfvrsn=8d6620fa_8",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200330-sitrep-70-covid-19.pdf?sfvrsn=7e0fe3f8_4",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200331-sitrep-71-covid-19.pdf?sfvrsn=4360e92b_8",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200401-sitrep-72-covid-19.pdf?sfvrsn=3dd8971b_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200402-sitrep-73-covid-19.pdf?sfvrsn=5ae25bc7_6",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200403-sitrep-74-covid-19-mp.pdf?sfvrsn=4e043d03_14",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200404-sitrep-75-covid-19.pdf?sfvrsn=99251b2b_4",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200405-sitrep-76-covid-19.pdf?sfvrsn=6ecf0977_4",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200406-sitrep-77-covid-19.pdf?sfvrsn=21d1e632_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200407-sitrep-78-covid-19.pdf?sfvrsn=bc43e1b_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200408-sitrep-79-covid-19.pdf?sfvrsn=4796b143_6",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200409-sitrep-80-covid-19.pdf?sfvrsn=1b685d64_6",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200410-sitrep-81-covid-19.pdf?sfvrsn=ca96eb84_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200411-sitrep-82-covid-19.pdf?sfvrsn=74a5d15_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200412-sitrep-83-covid-19.pdf?sfvrsn=697ce98d_4",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200413-sitrep-84-covid-19.pdf?sfvrsn=44f511ab_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200414-sitrep-85-covid-19.pdf?sfvrsn=7b8629bb_4",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200415-sitrep-86-covid-19.pdf?sfvrsn=c615ea20_6",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200416-sitrep-87-covid-19.pdf?sfvrsn=9523115a_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200417-sitrep-88-covid-191b6cccd94f8b4f219377bff55719a6ed.pdf?sfvrsn=ebe78315_6",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200418-sitrep-89-covid-19.pdf?sfvrsn=3643dd38_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200419-sitrep-90-covid-19.pdf?sfvrsn=551d47fd_4",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200420-sitrep-91-covid-19.pdf?sfvrsn=fcf0670b_10",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200421-sitrep-92-covid-19.pdf?sfvrsn=38e6b06d_8",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200422-sitrep-93-covid-19.pdf?sfvrsn=35cf80d7_4",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200423-sitrep-94-covid-19.pdf?sfvrsn=b8304bf0_4",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200424-sitrep-95-covid-19.pdf?sfvrsn=e8065831_4",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200425-sitrep-96-covid-19.pdf?sfvrsn=a33836bb_4",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200426-sitrep-97-covid-19.pdf?sfvrsn=d1c3e800_6",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200427-sitrep-98-covid-19.pdf?sfvrsn=90323472_4",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200428-sitrep-99-covid-19.pdf?sfvrsn=119fc381_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200429-sitrep-100-covid-19.pdf?sfvrsn=bbfbf3d1_6",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200430-sitrep-101-covid-19.pdf?sfvrsn=2ba4e093_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200501-covid-19-sitrep.pdf?sfvrsn=742f4a18_4",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200502-covid-19-sitrep-103.pdf?sfvrsn=d95e76d8_6",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200503-covid-19-sitrep-104.pdf?sfvrsn=53328f46_4",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200504-covid-19-sitrep-105.pdf?sfvrsn=4cdda8af_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200505covid-19-sitrep-106.pdf?sfvrsn=47090f63_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200506covid-19-sitrep-107.pdf?sfvrsn=159c3dc_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200507covid-19-sitrep-108.pdf?sfvrsn=44cc8ed8_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200508covid-19-sitrep-109.pdf?sfvrsn=68f2c632_6",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200509covid-19-sitrep-110.pdf?sfvrsn=3b92992c_8",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200510covid-19-sitrep-111.pdf?sfvrsn=1896976f_6",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200511-covid-19-sitrep-112.pdf?sfvrsn=813f2669_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200512-covid-19-sitrep-113.pdf?sfvrsn=feac3b6d_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200513-covid-19-sitrep-114.pdf?sfvrsn=17ebbbe_4",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200514-covid-19-sitrep-115.pdf?sfvrsn=3fce8d3c_6",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200515-covid-19-sitrep-116.pdf?sfvrsn=8dd60956_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200516-covid-19-sitrep-117.pdf?sfvrsn=8f562cc_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200517-covid-19-sitrep-118.pdf?sfvrsn=21c0dafe_10",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200518-covid-19-sitrep-119.pdf?sfvrsn=4bd9de25_4",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200519-covid-19-sitrep-120.pdf?sfvrsn=515cabfb_4",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200520-covid-19-sitrep-121.pdf?sfvrsn=c4be2ec6_4",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200521-covid-19-sitrep-122.pdf?sfvrsn=24f20e05_4",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200522-covid-19-sitrep-123.pdf?sfvrsn=5ad1bc3_4",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200523-covid-19-sitrep-124.pdf?sfvrsn=9626d639_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200524-covid-19-sitrep-125.pdf?sfvrsn=80e7d7f0_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200525-covid-19-sitrep-126.pdf?sfvrsn=887dbd66_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200526-covid-19-sitrep-127.pdf?sfvrsn=7b6655ab_8",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200527-covid-19-sitrep-128.pdf?sfvrsn=11720c0a_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200528-covid-19-sitrep-129.pdf?sfvrsn=5b154880_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200529-covid-19-sitrep-130.pdf?sfvrsn=bf7e7f0c_4",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200530-covid-19-sitrep-131.pdf?sfvrsn=d31ba4b3_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200531-covid-19-sitrep-132.pdf?sfvrsn=d9c2eaef_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200601-covid-19-sitrep-133.pdf?sfvrsn=9a56f2ac_4",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200602-covid-19-sitrep-134.pdf?sfvrsn=cc95e5d5_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200603-covid-19-sitrep-135.pdf?sfvrsn=39972feb_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200604-covid-19-sitrep-136.pdf?sfvrsn=fd36550b_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200606-covid-19-sitrep-138.pdf?sfvrsn=c8abfb17_4",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200607-covid-19-sitrep-139.pdf?sfvrsn=79dc6d08_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200608-covid-19-sitrep-140.pdf?sfvrsn=2f310900_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200609-covid-19-sitrep-141.pdf?sfvrsn=72fa1b16_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200610-covid-19-sitrep-142.pdf?sfvrsn=180898cd_6",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200611-covid-19-sitrep-143.pdf?sfvrsn=2adbe568_6",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200612-covid-19-sitrep-144.pdf?sfvrsn=66ff9f4f_4",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200613-covid-19-sitrep-145.pdf?sfvrsn=bb7c1dc9_4",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200614-covid-19-sitrep-146.pdf?sfvrsn=5b89bdad_6",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200615-covid-19-sitrep-147.pdf?sfvrsn=2497a605_4",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200616-covid-19-sitrep-148-draft.pdf?sfvrsn=9b2015e9_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200617-covid-19-sitrep-149.pdf?sfvrsn=3b3137b0_8",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200618-covid-19-sitrep-150.pdf?sfvrsn=aa9fe9cf_4",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200619-covid-19-sitrep-151.pdf?sfvrsn=8b23b56e_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200620-covid-19-sitrep-152.pdf?sfvrsn=83aff8ee_4",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200621-covid-19-sitrep-153.pdf?sfvrsn=c896464d_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200622-covid-19-sitrep-154.pdf?sfvrsn=d0249d8d_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200623-covid-19-sitrep-155.pdf?sfvrsn=ca01ebe_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200624-covid-19-sitrep-156.pdf?sfvrsn=af42e480_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200625-covid-19-sitrep-157.pdf?sfvrsn=423f4a82_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200626-covid-19-sitrep-158.pdf?sfvrsn=1d1aae8a_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200627-covid-19-sitrep-159.pdf?sfvrsn=93e027f6_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200628-covid-19-sitrep-160.pdf?sfvrsn=2fe1c658_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200629-covid-19-sitrep-161.pdf?sfvrsn=74fde64e_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200701-covid-19-sitrep-163.pdf?sfvrsn=c202f05b_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200702-covid-19-sitrep-164.pdf?sfvrsn=ac074f58_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200703-covid-19-sitrep-165.pdf?sfvrsn=b27a772e_6",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200704-covid-19-sitrep-166.pdf?sfvrsn=6247972_6",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200705-covid-19-sitrep-167.pdf?sfvrsn=17e7e3df_4",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200706-covid-19-sitrep-168.pdf?sfvrsn=7fed5c0b_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200707-covid-19-sitrep-169.pdf?sfvrsn=c6c69c88_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200708-covid-19-sitrep-170.pdf?sfvrsn=bca86036_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200709-covid-19-sitrep-171.pdf?sfvrsn=9aba7ec7_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200710-covid-19-sitrep-172.pdf?sfvrsn=70724b90_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200711-covid-19-sitrep-173.pdf?sfvrsn=949920b4_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200712-covid-19-sitrep-174.pdf?sfvrsn=5d1c1b2c_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200713-covid-19-sitrep-175.pdf?sfvrsn=d6acef25_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200714-covid-19-sitrep-176.pdf?sfvrsn=d01ce263_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200715-covid-19-sitrep-177.pdf?sfvrsn=b1a193f3_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200716-covid-19-sitrep-178.pdf?sfvrsn=28ee165b_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200717-covid-19-sitrep-179.pdf?sfvrsn=2f1599fa_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200718-covid-19-sitrep-180.pdf?sfvrsn=39b31718_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200719-covid-19-sitrep-181.pdf?sfvrsn=82352496_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200720-covid-19-sitrep-182.pdf?sfvrsn=60aabc5c_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200722-covid-19-sitrep-184.pdf?sfvrsn=7680210a_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200723-covid-19-sitrep-185.pdf?sfvrsn=9395b7bf_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200724-covid-19-sitrep-186.pdf?sfvrsn=4da7b586_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200725-covid-19-sitrep-187.pdf?sfvrsn=1ede1410_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200726-covid-19-sitrep-188.pdf?sfvrsn=f177c3fa_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200727-covid-19-sitrep-189.pdf?sfvrsn=b93a6913_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200728-covid-19-sitrep-190.pdf?sfvrsn=fec17314_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200729-covid-19-sitrep-191.pdf?sfvrsn=2c327e9e_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200730-covid-19-sitrep-192.pdf?sfvrsn=5e52901f_8",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200731-covid-19-sitrep-193.pdf?sfvrsn=42a0221d_4",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200801-covid-19-sitrep-194.pdf?sfvrsn=401287f3_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200802-covid-19-sitrep-195.pdf?sfvrsn=5e5da0c5_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200803-covid-19-sitrep-196-cleared.pdf?sfvrsn=8a8a3ca4_6",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200804-covid-19-sitrep-197.pdf?sfvrsn=94f7a01d_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200805-covid-19-sitrep-198.pdf?sfvrsn=f99d1754_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200806-covid-19-sitrep-199.pdf?sfvrsn=6b9d262d_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200807-covid-19-sitrep-200.pdf?sfvrsn=2799bc0f_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200808-covid-19-sitrep-201.pdf?sfvrsn=121bb855_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200809-covid-19-sitrep-202.pdf?sfvrsn=2c7459f6_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200810-covid-19-sitrep-203.pdf?sfvrsn=aa050308_4",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200811-covid-19-sitrep-204.pdf?sfvrsn=1f4383dd_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200812-covid-19-sitrep-205.pdf?sfvrsn=627c9aa8_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200813-covid-19-sitrep-206.pdf?sfvrsn=bf38f66b_6",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200814-covid-19-sitrep-207.pdf?sfvrsn=2f2154e6_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200815-covid-19-sitrep-208.pdf?sfvrsn=9dc4e959_2",
+            "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200816-covid-19-sitrep-209.pdf?sfvrsn=5dde1ca2_2",
+            "https://cdn.who.int/media/docs/default-source/sri-lanka-documents/20200605-covid-19-sitrep-137.pdf?sfvrsn=a13df572_2",
+            "https://cdn.who.int/media/docs/default-source/wha-70-and-phe/20200721-covid-19-sitrep-183.pdf?sfvrsn=b3869b3_2"
+        ];
+
+        // For "Situation reports" items, use the latest 3 WHO PDFs based on the highest sitrep number.
+        // Other headings will currently show a friendly alert (no PDF mapped).
+        function computeLatestSitrepLinks() {
+            // Extract {index, num} for all URLs that contain "sitrep-<number>"
+            const withNums = [];
+            WHO_PDF_LINKS.forEach(function(url, idx) {
+                const m = url.match(/sitrep-?(\d+)/i);
+                if (m) {
+                    withNums.push({ index: idx, num: parseInt(m[1], 10) });
+                }
+            });
+            withNums.sort(function(a, b) { return b.num - a.num; });
+            const top3 = withNums.slice(0, 3).map(function(x) { return WHO_PDF_LINKS[x.index]; });
+            return {
+                latest: top3[0] || null,
+                second: top3[1] || null,
+                third: top3[2] || null
+            };
+        }
+
+        const LATEST_SITREPS = computeLatestSitrepLinks();
+
+        function scrollToTravelAdvice() {
+            const section = document.getElementById('travelAdviceSection');
+            if (section) {
+                section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        function toggleWhoReports() {
+            const listContainer = document.getElementById('whoPdfList');
+            if (!listContainer) return;
+            const items = listContainer.querySelectorAll('.report-item');
+            if (items.length <= 3) return;
+
+            const isExpanded = !items[3].classList.contains('collapsed');
+            const newExpanded = !isExpanded;
+
+            for (let i = 3; i < items.length; i++) {
+                items[i].classList.toggle('collapsed', !newExpanded);
+            }
+
+            const icon = document.getElementById('whoToggleIcon');
+            if (icon) icon.textContent = newExpanded ? '▲' : '▼';
+        }
+
+        const REPORT_PDF_MAP = {
+            // Top three cards on the page
+            'COVID-19 epidemiological update - 12 March 2025': LATEST_SITREPS.latest,
+            'COVID-19 epidemiological update - 10 February 2025': LATEST_SITREPS.second,
+            'COVID-19 monthly operational update - January 2025': LATEST_SITREPS.third,
+
+            // Left sidebar → Situation reports submenu
+            'Epidemiological Update - March 2025': LATEST_SITREPS.latest,
+            'Monthly Operational Update - March 2025': LATEST_SITREPS.second,
+            'Weekly Update - March 2025': LATEST_SITREPS.third
+        };
+
+        function openPdfInModal(url, title) {
+            // Many external sites (including WHO) block being embedded in iframes.
+            // If the URL is from who.int or cdn.who.int, open in a new browser tab instead
+            // of trying to load it inside the modal iframe (which causes "refused to connect").
+            if (url.startsWith('https://www.who.int') || url.startsWith('https://cdn.who.int')) {
+                window.open(url, '_blank');
+                return;
+            }
+
+            const modal = document.getElementById('pdfModal');
+            const viewer = document.getElementById('pdfViewer');
+            const modalTitle = document.getElementById('modalTitle');
+            modalTitle.textContent = title;
+            viewer.src = url;
+            modal.classList.add('active');
+        }
+
+        // Show report based on report name
+        function showReport(reportName) {
+            const url = REPORT_PDF_MAP[reportName];
+            if (url) {
+                openPdfInModal(url, reportName);
+            } else {
+                alert('No PDF link configured for: ' + reportName);
+            }
+        }
+
+        // Build list of WHO PDFs dynamically in the page
+        (function buildWhoPdfList() {
+            const listContainer = document.getElementById('whoPdfList');
+            if (!listContainer) return;
+
+            WHO_PDF_LINKS.forEach(function(url, index) {
+                const item = document.createElement('div');
+                item.className = 'report-item';
+                if (index >= 3) item.classList.add('collapsed');
+
+                // Try to derive situation report number and date from the URL/filename
+                const parts = url.split('/');
+                const fileName = parts[parts.length - 1];
+                let title = fileName;
+                let dateLabel = 'Situation report ' + (index + 1);
+
+                const match = url.match(/(\d{8})-[^/]*sitrep-?(\d+)/i);
+                if (match) {
+                    const rawDate = match[1]; // e.g. 20200304
+                    const year = rawDate.slice(0, 4);
+                    const month = rawDate.slice(4, 6);
+                    const day = rawDate.slice(6, 8);
+                    dateLabel = day + '-' + month + '-' + year;
+                    title = 'Situation report - ' + match[2];
+                }
+
+                item.innerHTML =
+                    '<div class="report-date">' + dateLabel + '</div>' +
+                    '<div class="report-title">' + title + '</div>';
+                item.addEventListener('click', function() {
+                    openPdfInModal(url, title + ' (' + dateLabel + ')');
+                });
+                listContainer.appendChild(item);
+            });
+        })();
+
+        // Close modal
+        function closeModal() {
+            const modal = document.getElementById('pdfModal');
+            const viewer = document.getElementById('pdfViewer');
+            modal.classList.remove('active');
+            viewer.src = '';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('pdfModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>

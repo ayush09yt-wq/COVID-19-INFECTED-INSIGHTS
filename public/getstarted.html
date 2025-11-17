@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>India COVID-19 Map - Locked</title>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css"/>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #0b1a38; 
+    margin: 0;
+    padding: 0;
+    color: #fff;
+}
+.container {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 20px;
+    background: #0e274f;
+    border-radius: 10px;
+    box-shadow: 0px 5px 15px rgba(0,0,0,0.5);
+}
+h1 {
+    text-align: center;
+    color: #1ec8f5;
+    margin-bottom: 10px;
+}
+#search-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+#state-search {
+    padding: 8px 12px;
+    width: 300px;
+    border-radius: 5px;
+    border: none;
+    font-size: 16px;
+}
+#map {
+    height: 650px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+.summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: center;
+}
+.card {
+    background: #1a335a;
+    padding: 15px 20px;
+    border-radius: 8px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.3);
+    min-width: 180px;
+    text-align: center;
+    transition: transform 0.2s;
+    color: #fff;
+    cursor: pointer;
+}
+.card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 12px rgba(0,0,0,0.5);
+}
+.card h3 { color: #1ec8f5; margin-bottom: 5px; }
+.card p { margin: 3px 0; font-weight: bold; color: #fff; }
+
+/* Footer and Back button */
+.footer {
+    text-align: center;
+    margin-top: 30px;
+    padding: 15px 10px;
+    background: #0a1630;
+    border-top: 1px solid #1ec8f5;
+    color: #fff;
+    border-radius: 0 0 10px 10px;
+}
+#back-btn {
+    display: inline-block;
+    margin-bottom: 10px;
+    padding: 10px 20px;
+    background: #1ec8f5;
+    color: #0b1a38;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    text-decoration: none;
+}
+#back-btn:hover {
+    background: #17b0e3;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>India COVID-19 Map</h1>
+
+    <div id="search-container">
+        <input type="text" id="state-search" placeholder="Search for a state or type 'All India'" list="states-list">
+        <datalist id="states-list"></datalist>
+    </div>
+
+    <div id="map"></div>
+    <div class="summary" id="summary"></div>
+
+    <!-- Back button -->
+    <div class="footer">
+        <a id="back-btn" href="index.html">← Back</a>
+        <p>© 2025 COVID-19 India Map Dashboard</p>
+    </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+<script>
+// India bounding box: [SouthWestLat, SouthWestLng], [NorthEastLat, NorthEastLng]
+const indiaBounds = [[6.5, 68.0], [36.0, 97.5]];
+
+// Initialize map with zoom & pan allowed but locked to India
+const map = L.map('map', {
+    minZoom: 5,
+    maxZoom: 8,
+    maxBounds: indiaBounds,
+    maxBoundsViscosity: 1.0,
+    zoomControl: true
+}).setView([22.5, 80], 5.5);
+
+// Dark tile layer
+L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+    attribution: '&copy; <a href="https://carto.com/">CARTO</a>',
+    subdomains: 'abcd',
+    maxZoom: 19
+}).addTo(map);
+
+// COVID-19 data (MoHFW: 31 Jan 2020 – 05 May 2023, cumulative totals)
+// Values taken from official state/UT table: Cases (including foreigners), Deaths.
+const covidData = {
+    'Andaman and Nicobar Islands': { cases: 10766, deaths: 129 },
+    'Andhra Pradesh': { cases: 2340597, deaths: 14733 },
+    'Arunachal Pradesh': { cases: 66953, deaths: 296 },
+    'Assam': { cases: 746122, deaths: 8035 },
+    'Bihar': { cases: 854490, deaths: 12312 },
+    'Chandigarh': { cases: 100590, deaths: 1185 },
+    'Chhattisgarh': { cases: 1186659, deaths: 14181 },
+    'Dadra and Nagar Haveli and Daman and Diu': { cases: 11592, deaths: 4 },
+    'Delhi': { cases: 2039741, deaths: 26637 },
+    'Goa': { cases: 262560, deaths: 4014 },
+    'Gujarat': { cases: 1290850, deaths: 11074 },
+    'Haryana': { cases: 1077951, deaths: 10740 },
+    'Himachal Pradesh': { cases: 321932, deaths: 4238 },
+    'Jammu and Kashmir': { cases: 481747, deaths: 4790 },
+    'Jharkhand': { cases: 443738, deaths: 5333 },
+    'Karnataka': { cases: 4086958, deaths: 40351 },
+    'Kerala': { cases: 6898661, deaths: 71861 },
+    'Ladakh': { cases: 29573, deaths: 231 },
+    'Lakshadweep': { cases: 11415, deaths: 52 },
+    'Madhya Pradesh': { cases: 1056291, deaths: 10786 },
+    'Maharashtra': { cases: 8166867, deaths: 148532 },
+    'Manipur': { cases: 139970, deaths: 2149 },
+    'Meghalaya': { cases: 96874, deaths: 1626 },
+    'Mizoram': { cases: 239121, deaths: 727 },
+    'Nagaland': { cases: 36005, deaths: 782 },
+    'Odisha': { cases: 1346371, deaths: 9213 },
+    'Puducherry': { cases: 177376, deaths: 1981 },
+    'Punjab': { cases: 792774, deaths: 19320 },
+    'Rajasthan': { cases: 1325574, deaths: 9709 },
+    'Sikkim': { cases: 44690, deaths: 500 },
+    'Tamil Nadu': { cases: 3609537, deaths: 38073 },
+    'Telangana': { cases: 843803, deaths: 4111 },
+    'Tripura': { cases: 108113, deaths: 940 },
+    'Uttar Pradesh': { cases: 2143910, deaths: 23692 },
+    'Uttarakhand': { cases: 452244, deaths: 7764 },
+    'West Bengal': { cases: 2123154, deaths: 21541 }
+};
+
+const stateCoordinates = {
+    'Andhra Pradesh':[15.9129,79.7400],'Arunachal Pradesh':[27.0844,93.6053],'Assam':[26.2006,92.9376],
+    'Bihar':[25.0961,85.3131],'Chhattisgarh':[21.2787,81.8661],'Goa':[15.2993,74.1240],'Gujarat':[22.2587,71.1924],
+    'Haryana':[29.0588,76.0856],'Himachal Pradesh':[32.0590,77.1734],'Jharkhand':[23.6100,85.2799],
+    'Karnataka':[15.3173,75.7139],'Kerala':[10.8505,76.2711],'Madhya Pradesh':[23.4735,77.9470],
+    'Maharashtra':[19.7515,75.7139],'Manipur':[24.6637,93.9063],'Meghalaya':[25.4670,91.3662],
+    'Mizoram':[23.1645,92.9376],'Nagaland':[26.1584,94.5624],'Odisha':[20.9517,85.0985],'Punjab':[31.1471,75.3412],
+    'Rajasthan':[27.0238,74.2179],'Sikkim':[27.5330,88.5122],'Tamil Nadu':[11.1271,78.6569],'Telangana':[17.1232,79.2088],
+    'Tripura':[23.9408,91.9882],'Uttar Pradesh':[27.1055,82.0088],'Uttarakhand':[30.0668,79.0193],
+    'West Bengal':[22.9868,87.8550],'Delhi':[28.6139,77.2090],'Chandigarh':[30.7333,76.7794],
+    'Jammu and Kashmir':[33.7782,76.5762],'Ladakh':[34.1526,77.5773],'Puducherry':[11.9416,79.8083],
+    'Andaman and Nicobar Islands':[11.7401,92.6586],'Lakshadweep':[10.5667,72.6417],
+    'Dadra and Nagar Haveli and Daman and Diu':[20.1809,73.0169]
+};
+
+const summaryContainer = document.getElementById('summary');
+const markers = {};
+
+// Add markers and summary cards
+for (const state in stateCoordinates) {
+    const coords = stateCoordinates[state];
+    const data = covidData[state];
+
+    const marker = L.circleMarker(coords, {
+        radius: 6,
+        fillColor: "#1ec8f5",
+        color: "#fff",
+        weight: 1,
+        opacity: 1,
+        fillOpacity: 0.9
+    }).addTo(map);
+
+    marker.bindPopup(`<strong>${state}</strong><br>Cases: ${data.cases.toLocaleString()}<br>Deaths: ${data.deaths.toLocaleString()}`);
+
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `<h3>${state}</h3><p>Cases: ${data.cases.toLocaleString()}</p><p>Deaths: ${data.deaths.toLocaleString()}</p>`;
+    
+    // Add click event to zoom to state on map
+    card.addEventListener('click', function() {
+        const coords = stateCoordinates[state];
+        map.setView(coords, 6.5);
+        marker.openPopup();
+        
+        // Scroll to map smoothly
+        document.getElementById('map').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+    
+    summaryContainer.appendChild(card);
+
+    markers[state] = marker;
+}
+
+// Populate datalist
+const datalist = document.getElementById('states-list');
+for (const state in covidData) {
+    const option = document.createElement('option');
+    option.value = state;
+    datalist.appendChild(option);
+}
+const allOption = document.createElement('option');
+allOption.value = "All India";
+datalist.appendChild(allOption);
+
+// Search functionality
+document.getElementById('state-search').addEventListener('change', function() {
+    const state = this.value;
+    if (state === "All India") {
+        map.setView([22.5, 80], 5.5);
+    } else if (markers[state]) {
+        const coords = stateCoordinates[state];
+        map.setView(coords, 6);
+        markers[state].openPopup();
+    }
+});
+</script>
+</body>
+</html>

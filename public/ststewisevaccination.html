@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Cumulative COVID Vaccination Report — Enhanced</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
+<style>
+  body {
+    font-family: 'Roboto', Arial, sans-serif;
+    margin: 0;
+    background: #f4f7fb;
+    color: #111;
+    line-height: 1.6;
+  }
+  header {
+    background-color: #0b3b5e;
+    color: white;
+    padding: 15px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  }
+  header h1 {
+    margin: 0;
+    font-size: 24px;
+  }
+  header p.meta {
+    font-size: 13px;
+    margin: 5px 0 0 0;
+  }
+  header a {
+    color: #b0defc;
+    text-decoration: none;
+  }
+  header a:hover {
+    text-decoration: underline;
+  }
+  .search-box {
+    margin: 15px 20px;
+    display: flex;
+    justify-content: center;
+  }
+  input[type="text"] {
+    width: 320px;
+    padding: 10px 15px;
+    font-size: 16px;
+    border: 1.5px solid #0b6fb1;
+    border-radius: 8px;
+    outline: none;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  input[type="text"]:focus {
+    border-color: #094f81;
+    box-shadow: 0 0 8px #0b6fb1aa;
+  }
+  .download {
+    background: #0b6fb1;
+    color: white;
+    padding: 10px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    margin-left: 15px;
+    box-shadow: 0 3px 8px rgba(11, 111, 177, 0.3);
+    transition: background-color 0.3s ease;
+    white-space: nowrap;
+  }
+  .download:hover {
+    background-color: #094f81;
+  }
+  .wrap {
+    max-width: 1400px;
+    margin: 20px auto 40px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    padding: 20px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  thead th {
+    position: sticky;
+    top: 0;
+    background: #0b6fb1;
+    color: #fff;
+    padding: 12px 15px;
+    text-align: left;
+    box-shadow: inset 0 -2px 0 #094f81;
+    z-index: 10;
+  }
+  tbody td {
+    border-bottom: 1px solid #e4edf6;
+    padding: 10px 15px;
+  }
+  tbody tr:nth-child(even) {
+    background-color: #f9fbff;
+  }
+  tbody tr:hover {
+    background-color: #e5f1ff;
+    cursor: pointer;
+  }
+  caption {
+    font-weight: 700;
+    font-size: 18px;
+    margin-bottom: 10px;
+    color: #0b3b5e;
+    text-align: left;
+  }
+
+  /* Popup Overlay Styling */
+  #popup {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.7);
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    overflow: auto;
+    animation: fadeIn 0.3s ease;
+  }
+  .popup-content {
+    background: white;
+    padding: 25px 35px;
+    border-radius: 16px;
+    max-width: 700px;
+    min-width: 300px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    position: relative;
+  }
+  .popup-content h2 {
+    margin-top: 0;
+    color: #0b3b5e;
+  }
+  .close-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 24px;
+    font-weight: 700;
+    color: #555;
+    cursor: pointer;
+    transition: color 0.2s ease;
+  }
+  .close-btn:hover {
+    color: #4482ff;
+  }
+
+  /* District Table */
+  .district-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+  }
+  .district-table th {
+    background-color: #0b91d5;
+    color: white;
+    padding: 10px 12px;
+  }
+  .district-table td {
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+  }
+  .district-table tr:nth-child(even) {
+    background-color: #f0f8ff;
+  }
+  .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 24px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            color: rgb(0, 25, 71);
+            border: 2px solid rgba(0, 105, 104, 0.671);
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            white-space: nowrap;}
+
+        .back-button:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(0, 47, 105, 0.922);
+            transform: translateY(-2px);}
+
+  /* Responsive Design */
+  @media (max-width: 768px) {
+    .wrap {
+      margin: 10px;
+      padding: 15px;
+    }
+    table, .district-table {
+      font-size: 12px;
+    }
+  }
+
+  @keyframes fadeIn {
+    from {opacity: 0; transform: translateY(-15px);}
+    to {opacity: 1; transform: translateY(0);}
+  }
+
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Cumulative COVID Vaccination Report — Updated</h1>
+  <p class="meta">Data as of 2025 | Source: Ministry of Health and Family Welfare, Govt. of India</p>
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Search State / UT...">
+    <a href="CummulativeCovidVaccinationReport19Jun2024.pdf" class="download">Download Complete Report</a>
+  </div>
+</header>
+
+<div class="wrap">
+  <table id="vaccineTable" aria-label="State wise COVID-19 Vaccination Data">
+    <thead>
+      <tr>
+        <th>State / UT</th>
+        <th>1st Dose</th>
+        <th>2nd Dose</th>
+        <th>Precaution / Booster Dose</th>
+        <th>Total Doses Administered</th>
+        <th>1st Dose Coverage</th>
+        <th>Fully Vaccinated (%)</th>
+      </tr>
+    </thead>
+    <tbody>
+    <!-- Sample rows -->
+    <tr><td>Andaman and Nicobar Islands</td><td>3,47,616</td><td>3,53,284</td><td>2,90,363</td><td>9,91,263</td><td>87%</td><td>88%</td></tr>
+    <tr><td>Andhra Pradesh</td><td>4,47,04,006</td><td>4,75,78,542</td><td>1,86,73,709</td><td>11,09,56,257</td><td>85%</td><td>90%</td></tr>
+    <tr><td>Arunachal Pradesh</td><td>9,61,347</td><td>8,21,814</td><td>1,41,357</td><td>19,24,518</td><td>63%</td><td>54%</td></tr>
+    <tr><td>Assam</td><td>2,48,12,811</td><td>2,21,46,472</td><td>33,70,486</td><td>5,03,29,769</td><td>71%</td><td>63%</td></tr>
+    <tr><td>Bihar</td><td>7,34,81,173</td><td>6,79,02,890</td><td>1,58,80,011</td><td>15,72,64,074</td><td>60%</td><td>55%</td></tr>
+    <tr><td>Chandigarh</td><td>11,85,483</td><td>9,88,149</td><td>1,13,952</td><td>22,87,584</td><td>98%</td><td>82%</td></tr>
+    <tr><td>Chhattisgarh</td><td>2,12,67,642</td><td>2,03,43,637</td><td>75,56,167</td><td>4,91,67,446</td><td>72%</td><td>69%</td></tr>
+    <tr><td>Delhi</td><td>1,82,95,806</td><td>1,57,15,408</td><td>33,90,516</td><td>3,74,01,730</td><td>89%</td><td>76%</td></tr>
+    <tr><td>Goa</td><td>14,40,021</td><td>12,95,703</td><td>1,38,544</td><td>28,74,268</td><td>92%</td><td>83%</td></tr>
+    <tr><td>Gujarat</td><td>5,43,96,424</td><td>5,40,29,392</td><td>1,96,58,376</td><td>12,80,84,192</td><td>78%</td><td>77%</td></tr>
+    <tr><td>Haryana</td><td>2,36,78,004</td><td>1,98,37,948</td><td>19,93,858</td><td>4,55,09,810</td><td>80%</td><td>67%</td></tr>
+    <tr><td>Himachal Pradesh</td><td>66,46,431</td><td>63,27,364</td><td>23,48,606</td><td>1,53,22,401</td><td>90%</td><td>86%</td></tr>
+    <tr><td>Jammu and Kashmir</td><td>1,13,72,533</td><td>1,17,68,086</td><td>16,41,339</td><td>2,47,81,958</td><td>85%</td><td>88%</td></tr>
+    <tr><td>Jharkhand</td><td>2,39,67,125</td><td>1,78,51,928</td><td>20,38,403</td><td>4,38,57,456</td><td>62%</td><td>46%</td></tr>
+    <tr><td>Karnataka</td><td>5,51,73,853</td><td>5,53,90,664</td><td>1,15,80,517</td><td>12,21,45,034</td><td>83%</td><td>83%</td></tr>
+    <tr><td>Kerala</td><td>2,91,49,999</td><td>2,52,69,114</td><td>30,83,315</td><td>5,75,02,428</td><td>82%</td><td>71%</td></tr>
+    <tr><td>Madhya Pradesh</td><td>6,07,49,230</td><td>5,92,31,988</td><td>1,39,55,836</td><td>13,39,37,054</td><td>72%</td><td>70%</td></tr>
+    <tr><td>Maharashtra</td><td>9,16,68,492</td><td>7,66,19,826</td><td>96,49,039</td><td>17,79,37,357</td><td>74%</td><td>62%</td></tr>
+    <tr><td>Odisha</td><td>3,52,50,660</td><td>3,30,11,967</td><td>1,32,82,350</td><td>8,15,44,977</td><td>77%</td><td>72%</td></tr>
+    <tr><td>Punjab</td><td>2,41,61,300</td><td>2,09,93,294</td><td>18,88,564</td><td>4,70,43,158</td><td>80%</td><td>69%</td></tr>
+    <tr><td>Rajasthan</td><td>5,70,33,302</td><td>5,10,28,962</td><td>76,28,646</td><td>11,56,90,910</td><td>72%</td><td>64%</td></tr>
+    <tr><td>Tamil Nadu</td><td>6,12,13,217</td><td>5,72,16,684</td><td>90,89,575</td><td>12,75,19,476</td><td>80%</td><td>75%</td></tr>
+    <tr><td>Telangana</td><td>3,24,46,658</td><td>3,15,58,188</td><td>1,35,45,844</td><td>7,75,50,690</td><td>86%</td><td>84%</td></tr>
+    <tr><td>Uttar Pradesh</td><td>17,69,98,255</td><td>16,89,68,355</td><td>4,60,35,998</td><td>39,20,02,608</td><td>77%</td><td>73%</td></tr>
+    <tr><td>West Bengal</td><td>7,35,26,540</td><td>6,67,04,028</td><td>1,58,55,654</td><td>15,60,86,222</td><td>75%</td><td>68%</td></tr>
+    </tbody>
+   </table>
+</div>
+
+<!-- Popup for District Data -->
+<div id="popup" class="popup" role="dialog" aria-modal="true" aria-labelledby="popupTitle" tabindex="-1">
+  <div class="popup-content">
+    <span class="close-btn" onclick="closePopup()" aria-label="Close popup">&times;</span>
+    <h2 id="popupTitle">District wise Vaccination Data</h2>
+    <table class="district-table" id="districtTable" aria-label="District wise vaccination data">
+      <thead>
+        <tr>
+          <th>District</th>
+          <th>Dose 1</th>
+          <th>Dose 2</th>
+          <th>Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Filled dynamically -->
+      </tbody>
+    </table>
+  </div>
+</div>
+ <a href="index.html" class="back-button" >                 Back to Home           </a>
+<script>
+  // Search Filter
+  document.getElementById('searchInput').addEventListener('input', (e) => {
+    const searchTerm = e.target.value.toLowerCase();
+    const rows = document.querySelectorAll('#vaccineTable tbody tr');
+    rows.forEach(row => {
+      const state = row.cells[0].textContent.toLowerCase();
+      row.style.display = state.includes(searchTerm) ? '' : 'none';
+    });
+  });
+
+  // Popup open on table row click
+  const vaccineTable = document.getElementById('vaccineTable');
+  vaccineTable.querySelectorAll('tbody tr').forEach(row => {
+    row.addEventListener('click', () => {
+      const stateName = row.cells[0].textContent;
+      const districtTableBody = document.getElementById('districtTable').querySelector('tbody');
+      districtTableBody.innerHTML = '';
+      if (districtsData[stateName]) {
+        districtsData[stateName].forEach(d => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `<td>${d.district}</td><td>${d.dose1}</td><td>${d.dose2}</td><td>${d.total}</td>`;
+          districtTableBody.appendChild(tr);
+        });
+      } else {
+        districtTableBody.innerHTML = `<tr><td colspan="4" style="text-align:center;">No district data available</td></tr>`;
+      }
+      document.getElementById('popup').style.display = 'flex';
+      document.getElementById('popup').focus();
+      document.getElementById('popupTitle').textContent = `${stateName} - District-wise Vaccination Data`;
+    });
+  });
+
+  // Close popup
+  function closePopup() {
+    document.getElementById('popup').style.display = 'none';
+  }
+  window.addEventListener('click', e => {
+    if (e.target.id === 'popup') closePopup();
+  });
+</script>
+
+</body>
+</html>

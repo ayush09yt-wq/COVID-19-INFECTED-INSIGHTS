@@ -1,0 +1,301 @@
+<!doctype html>
+
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About — COVID‑19 Guide</title>
+  <meta name="description" content="Concise, attractive COVID-19 guide: what it is, symptoms, vaccination, stats, myths vs facts. Responsive, animated, photo-rich." />  <!-- Google Fonts (optional) -->  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">  <style>
+    :root{
+      --bg:#0f1724;         /* deep slate */
+      --card:#0b1220;       /* card bg */
+      --muted:#94a3b8;      /* muted text */
+      --accent:#06b6d4;     /* cyan */
+      --accent-2:#f59e0b;   /* amber */
+      --glass: rgba(255,255,255,0.04);
+      --radius:16px;
+      --max-width:1100px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,#071029 0%, #071827 60%);color:#e6eef6;font-family:'Inter',system-ui,Arial;}
+
+    .page{max-width:var(--max-width);margin:36px auto;padding:28px;border-radius:20px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));box-shadow: 0 10px 30px rgba(2,6,23,0.7);}
+
+    header{display:flex;gap:20px;align-items:center}
+    .logo{display:flex;flex-direction:column;gap:2px}
+    .brand{font-family:'Playfair Display', serif;font-size:26px;color:var(--accent-2);letter-spacing:0.4px}
+    .tag{font-size:12px;color:var(--muted)}
+
+    nav{margin-left:auto}
+    nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-weight:600}
+    nav a:hover{color:var(--accent)}
+
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:26px;margin-top:22px;align-items:center}
+    .hero-card{background:var(--card);padding:22px;border-radius:16px;backdrop-filter: blur(6px);box-shadow: 0 6px 18px rgba(2,6,23,0.6)}
+
+    h1{margin:0;font-size:28px}
+    p.lead{color:var(--muted);margin-top:8px;line-height:1.5}
+
+    /* quick stats */
+    .stats{display:flex;gap:12px;margin-top:14px}
+    .stat{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:12px;border-radius:12px;min-width:120px;text-align:center}
+    .stat .num{font-size:18px;font-weight:700;color:var(--accent)}
+    .stat .label{font-size:12px;color:var(--muted)}
+
+    /* main grid sections */
+    main{display:grid;grid-template-columns:1fr;gap:18px;margin-top:20px}
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:12px;box-shadow: 0 6px 18px rgba(2,6,23,0.45);overflow:hidden}
+    .card h3{margin-top:0}
+    .muted{color:var(--muted);font-size:14px}
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 24px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            white-space: nowrap;
+            width: fit-content;
+        }
+    /* image panel */
+    .photo{height:100%;min-height:180px;background-size:cover;background-position:center;border-radius:10px;overflow:hidden;position:relative}
+    .photo::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg, rgba(0,0,0,0.2), rgba(0,0,0,0.4));}
+    .photo .cap{position:absolute;left:14px;bottom:14px;color:white;font-weight:600;z-index:2}
+
+    /* list styles */
+    ul.clean{padding-left:18px;margin:8px 0 0 0}
+    ul.clean li{margin:8px 0}
+
+    /* cards stretch */
+    .full{grid-column:1 / -1}
+
+    /* myths/facts */
+    .myth{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+    .myth .m{padding:12px;border-radius:10px}
+    .m.myth{background:linear-gradient(90deg, rgba(245,158,11,0.08), rgba(245,158,11,0.04));border-left:4px solid rgba(245,158,11,0.18)}
+    .m.fact{background:linear-gradient(90deg, rgba(6,182,212,0.06), rgba(6,182,212,0.02));border-left:4px solid rgba(6,182,212,0.18)}
+
+    /* responsive */
+    @media (max-width:1000px){.hero{grid-template-columns:1fr} .grid{grid-template-columns:1fr} .photo{min-height:160px}}
+    @media (max-width:520px){.page{margin:12px;padding:14px;border-radius:12px} .brand{font-size:20px} .hero-card{padding:14px}}
+
+    /* subtle animations */
+    .fade-in{animation:fadeIn 900ms ease both}
+    .float{animation:float 6s ease-in-out infinite}
+    .pop{transform-origin:center;animation:pop 1100ms cubic-bezier(.2,.9,.2,1) both}
+
+    @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+    @keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-8px)}100%{transform:translateY(0)}}
+    @keyframes pop{0%{transform:scale(.98)}60%{transform:scale(1.02)}100%{transform:scale(1)}}
+
+    footer{margin-top:18px;color:var(--muted);font-size:13px;text-align:center}
+
+    /* small utilities */
+    .pill{display:inline-block;padding:6px 10px;border-radius:999px;background:var(--glass);font-weight:600;color:var(--muted);font-size:13px}
+    .cta{display:inline-block;padding:10px 14px;border-radius:10px;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#042029;font-weight:700;text-decoration:none}
+
+    /* accessible focus */
+    a:focus{outline:3px solid rgba(6,182,212,0.12);outline-offset:3px}
+  </style></head>
+<body>
+  <div class="page fade-in">
+    <header>
+      <div class="logo">
+        <div class="brand">COVID‑19 About</div>
+        <div class="tag">Clear • Trusted • Quick reference</div>
+      </div><nav>
+    <a href="#what-is">What</a>
+    <a href="#symptoms">Symptoms</a>
+    <a href="#vaccination">Vaccines</a>
+    <a href="#stats">Stats</a>
+    <a href="#myths">Myths</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-card pop" aria-labelledby="hero-title">
+    <h1 id="hero-title">Everything you need to know about COVID‑19 — quick, reliable, visual.</h1>
+    <p class="lead">Short sections for study, sharing, or embedding on your site. Mobile-friendly layout with photos, helpful lists, and animated micro-interactions.</p>
+
+    <div class="stats" role="list">
+      <div class="stat" role="listitem"><div class="num">—</div><div class="label">Total cases (global)</div></div>
+      <div class="stat" role="listitem"><div class="num">—</div><div class="label">Total deaths</div></div>
+      <div class="stat" role="listitem"><div class="num">—</div><div class="label">Vaccinated</div></div>
+    </div>
+
+    <div style="margin-top:14px;display:flex;gap:10px;align-items:center">
+      <span class="pill">Updated: static data (2020–2024)</span>
+      <a class="cta" href="#stats">View sections</a>
+    </div>
+  </div>
+
+  <aside class="hero-card float">
+    <div class="photo" style="background-image:url('https://images.unsplash.com/photo-1584036561566-baf8f5f1b144?auto=format&fit=crop&w=1200&q=60');border-radius:12px;min-height:240px;">
+      <div class="cap">Stay safe • Get informed</div>
+    </div>
+  </aside>
+</section>
+
+<main>
+  <!-- WHAT IS COVID -->
+  <section id="what-is" class="grid">
+    <article class="card fade-in">
+      <h3>What is COVID‑19?</h3>
+      <p class="muted">COVID‑19 is an infectious disease caused by the SARS‑CoV‑2 virus. It appeared in late 2019 and spread globally. Symptoms range from none to severe respiratory illness.</p>
+
+      <h4 style="margin-bottom:6px;margin-top:12px">How it spreads</h4>
+      <ul class="clean">
+        <li>Respiratory droplets from coughs, sneezes, or talking</li>
+        <li>Aerosolised particles in poorly ventilated, crowded spaces</li>
+        <li>Touching contaminated surfaces and then touching face</li>
+      </ul>
+
+      <h4 style="margin-top:12px">Infection types</h4>
+      <ul class="clean">
+        <li><strong>Asymptomatic:</strong> no symptoms, can still transmit</li>
+        <li><strong>Mild:</strong> fever, cough, sore throat</li>
+        <li><strong>Severe:</strong> difficulty breathing, pneumonia</li>
+      </ul>
+    </article>
+
+    <article class="card fade-in">
+      <h3>Quick visual</h3>
+      <div class="photo" style="background-image:url('https://static01.nyt.com/newsgraphics/2020/10/06/coronavirus-unveiled/assets/images/li-tomography-1440.jpg');min-height:220px;">
+        <div class="cap">Virus microscopy and public health</div>
+      </div>
+    </article>
+  </section>
+
+  <!-- SYMPTOMS & PREVENTION -->
+  <section id="symptoms" class="grid">
+    <article class="card">
+      <h3>Symptoms</h3>
+      <p class="muted">Most common symptoms appear within 2–14 days after exposure.</p>
+      <ul class="clean">
+        <li>Fever or chills</li>
+        <li>Dry cough, sore throat, loss of taste or smell</li>
+        <li>Fatigue, body aches, headache</li>
+      </ul>
+
+      <h4 style="margin-top:12px">Severe signs — seek care</h4>
+      <ul class="clean">
+        <li>Difficulty breathing</li>
+        <li>Chest pain</li>
+        <li>Confusion or inability to wake</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <h3>Prevention</h3>
+      <p class="muted">Practical steps to reduce risk.</p>
+      <ul class="clean">
+        <li>Wear well-fitting masks in crowded indoor spaces</li>
+        <li>Wash hands for 20 seconds or use an alcohol-based sanitizer</li>
+        <li>Improve ventilation and avoid crowded poorly-ventilated places</li>
+        <li>Keep distance when appropriate and stay home if sick</li>
+      </ul>
+      <div style="margin-top:12px"><a class="pill" href="#vaccination">Vaccination info</a></div>
+    </article>
+  </section>
+
+  <!-- VACCINATION -->
+  <section id="vaccination" class="card full">
+    <h3>COVID‑19 Vaccination</h3>
+    <div style="display:flex;gap:18px;flex-wrap:wrap;align-items:center">
+      <div style="flex:1;min-width:260px">
+        <p class="muted">Vaccines reduce the risk of severe illness, hospitalization and death. They help the immune system recognise the virus safely.</p>
+
+        <h4 style="margin-top:12px">Types</h4>
+        <ul class="clean">
+          <li><strong>mRNA</strong> – delivers instructions for a harmless spike protein</li>
+          <li><strong>Viral vector</strong> – uses a harmless virus to deliver instructions</li>
+          <li><strong>Protein/inactivated</strong> – contains proteins or killed virus fragments</li>
+        </ul>
+
+        <h4 style="margin-top:12px">Why it matters</h4>
+        <ul class="clean">
+          <li>Reduces severe outcomes and long COVID risk</li>
+          <li>Protects vulnerable populations and healthcare capacity</li>
+        </ul>
+      </div>
+
+      <div style="width:320px;min-width:220px">
+        <div class="photo" style="background-image:url('https://domf5oio6qrcr.cloudfront.net/medialibrary/10622/6524ac58-8ca7-4b9f-9e96-5b11169af6b2.jpg');
+        min-height:220px;border-radius:10px"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS & VISUALIZATION -->
+  <section id="stats" class="grid full">
+    <article class="card">
+      <h3>Statistics & Data</h3>
+      <p class="muted">Use official local datasets for precise numbers. This guide includes the metrics commonly tracked:</p>
+      <ul class="clean">
+        <li>Daily new cases and rolling averages</li>
+        <li>Active / recovered / deaths</li>
+        <li>Testing rates and positivity</li>
+        <li>Vaccination coverage</li>
+        <li>Hospital & ICU occupancy</li>
+      </ul>
+
+      <p class="muted" style="margin-top:8px">Tip: embed charts from trusted sources or update a CSV to feed charts on your site.</p>
+    </article>
+
+    <article class="card">
+      <h3>Data visualization ideas</h3>
+      <ul class="clean">
+        <li>Line charts for trend analysis (7‑day averages)</li>
+        <li>Stacked bars for active / recovered / deaths</li>
+        <li>Heatmaps for geographical hotspots</li>
+        <li>Progress bars for vaccination by age group or region</li>
+      </ul>
+      <div style="margin-top:10px"><a class="pill" href="#">Download CSV template</a></div>
+    </article>
+  </section>
+
+  <!-- MYTHS vs FACTS -->
+  <section id="myths" class="card full">
+    <h3>Myths vs Facts</h3>
+    <p class="muted">Common misconceptions cleared up.</p>
+
+    <div class="myth" style="margin-top:12px">
+      <div class="m myth"><strong>Myth:</strong> Vaccines cause COVID‑19.<br><span class="muted">Vaccines do not contain live, replicating virus and cannot give you COVID‑19.</span></div>
+      <div class="m fact"><strong>Fact:</strong> Vaccines train the immune system safely.<br><span class="muted">They prepare your body to respond without causing the disease itself.</span></div>
+
+      <div class="m myth"><strong>Myth:</strong> Only the elderly get seriously ill.<br><span class="muted">People of any age can develop severe illness, especially with comorbidities.</span></div>
+      <div class="m fact"><strong>Fact:</strong> Young people can also be hospitalized.<br><span class="muted">Vaccination and precautions reduce risk across age groups.</span></div>
+
+      <div class="m myth"><strong>Myth:</strong> Natural immunity is always better.<br><span class="muted">Infection carries risk of severe disease; vaccines provide protection with far less risk.</span></div>
+      <div class="m fact"><strong>Fact:</strong> Vaccination boosts safe, reliable protection.<br><span class="muted">Many guidelines recommend vaccination even after prior infection.</span></div>
+    </div>
+  </section>
+<a href="index.html" class="back-button">← Back to Dashboard</a>
+</main>
+
+<footer>
+  © <span id="year">2025</span> COVID‑19 Guide — Built to be embedded in your site. • Design: responsive, photo-rich, animated.
+</footer>
+
+  </div>  <script>
+    // small script to set copyright year and smooth-scroll nav
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.querySelectorAll('nav a').forEach(a=>{
+      a.addEventListener('click', e=>{
+        e.preventDefault();
+        document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth',block:'start'});
+      })
+    });
+  </script></body>
+</html>

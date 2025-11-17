@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Global COVID-19 Trends</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="bg-gray-900 text-gray-100 font-sans">
+  <!-- Header -->
+  <header class="bg-gray-800 shadow">
+    <div class="container mx-auto flex flex-wrap p-5 flex-col md:flex-row items-center justify-center">
+      <span class="text-2xl font-semibold text-white">🌍 Global COVID-19 Trends</span>
+    </div>
+  </header>
+
+  <!-- Content -->
+  <main class="container mx-auto px-6 py-12">
+    <h1 class="text-3xl font-bold mb-6 text-blue-400">Global COVID-19 Situation Overview (2020–2025)</h1>
+
+    <p class="text-gray-300 leading-relaxed mb-8">
+      According to the World Health Organization and Our World in Data, global COVID-19 cases have declined sharply since the 2020–2021 peaks.
+      However, sporadic regional spikes still occur due to new variants and waning immunity.
+      This page visualizes recent worldwide patterns in reported cases and deaths.
+    </p>
+
+    <!-- Charts Section -->
+    <div class="grid md:grid-cols-2 gap-8 mb-12">
+      <!-- Cases Chart -->
+      <div class="bg-gray-800 p-6 rounded-xl shadow-lg">
+        <h2 class="text-xl font-semibold text-blue-300 mb-3">Confirmed Cases in India (2020–2024)</h2>
+        <canvas id="casesChart" height="150"></canvas>
+      </div>
+
+      <!-- Deaths Chart -->
+      <div class="bg-gray-800 p-6 rounded-xl shadow-lg">
+        <h2 class="text-xl font-semibold text-blue-300 mb-3">Confirmed Deaths in India (2020–2024)</h2>
+        <canvas id="deathsChart" height="150"></canvas>
+      </div>
+    </div>
+
+    <!-- Additional Charts -->
+    <div class="grid md:grid-cols-2 gap-8 mb-12">
+      <!-- Combined Cases & Deaths Line Chart -->
+      <div class="bg-gray-800 p-6 rounded-xl shadow-lg">
+        <h2 class="text-xl font-semibold text-blue-300 mb-3">Cases &amp; Deaths in India (Combined, 2020–2024)</h2>
+        <canvas id="casesDeathsCombinedChart" height="150"></canvas>
+      </div>
+
+      <!-- Total Cases vs Total Deaths Bar Chart -->
+      <div class="bg-gray-800 p-6 rounded-xl shadow-lg">
+        <h2 class="text-xl font-semibold text-blue-300 mb-3">Total Cases vs Total Deaths in India (2020–2024)</h2>
+        <canvas id="totalCasesDeathsBarChart" height="150"></canvas>
+      </div>
+    </div>
+
+    <!-- Insights Section -->
+    <div class="bg-gray-800 p-6 rounded-xl shadow-md mb-10">
+      <h3 class="text-2xl font-semibold mb-4 text-white">Insights &amp; Interpretation (India, 2020–2024)</h3>
+      <ul class="list-disc ml-6 text-gray-300 space-y-2">
+        <li>📉 India recorded its highest case and death burden in 2021, with clear declines in 2022–2024.</li>
+        <li>💉 Expanded vaccination and booster coverage helped reduce severe cases and deaths after 2021.</li>
+        <li>🌡️ Subsequent years (2022–2024) show much lower annual cases, with localized outbreaks instead of nationwide waves.</li>
+        <li>📊 The charts highlight how total deaths grow more slowly than total cases after vaccine rollout.</li>
+      </ul>
+      <p class="mt-4 text-gray-400">
+        Source (example): <a href="https://ourworldindata.org/coronavirus" target="_blank" class="text-blue-400 hover:underline">Our World in Data</a> |
+        <a href="https://www.mohfw.gov.in/" target="_blank" class="text-blue-400 hover:underline">Ministry of Health &amp; Family Welfare, India</a>
+      </p>
+    </div>
+
+    <!-- Back Button -->
+    <div class="text-center">
+      <a href="index.html" class="inline-block bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-6 rounded-lg transition">
+        ← Back to Home
+      </a>
+    </div>
+  </main>
+
+  <!-- Chart.js Data -->
+  <script>
+    // Example yearly data for India (2020–2024). Replace with live API data if available.
+    const years = ['2020', '2021', '2022', '2023', '2024'];
+    // Approximate yearly new cases and deaths for India (illustrative only)
+    const indiaCases = [10287600, 18047800, 70973600, 2350000, 5209702];
+    const indiaDeaths = [150031, 250430, 150340, 50340, 13001];
+
+    // Derived totals for summary charts (India, 2020–2024)
+    const totalCases = indiaCases.reduce((sum, value) => sum + value, 0);
+    const totalDeaths = indiaDeaths.reduce((sum, value) => sum + value, 0);
+
+    // Confirmed Cases in India (2020–2024)
+    new Chart(document.getElementById("casesChart"), {
+      type: "line",
+      data: {
+        labels: years,
+        datasets: [{
+          label: "Cases (India)",
+          data: indiaCases,
+          borderColor: "rgba(59,130,246,0.9)",
+          backgroundColor: "rgba(59,130,246,0.2)",
+          tension: 0.3,
+          fill: true,
+          pointRadius: 3
+        }]
+      },
+      options: {
+        responsive: true,
+        scales: { y: { beginAtZero: false } },
+        plugins: { legend: { display: false } }
+      }
+    });
+
+    // Confirmed Deaths in India (2020–2024)
+    new Chart(document.getElementById("deathsChart"), {
+      type: "bar",
+      data: {
+        labels: years,
+        datasets: [{
+          label: "Deaths (India)",
+          data: indiaDeaths,
+          backgroundColor: "rgba(239,68,68,0.7)"
+        }]
+      },
+      options: {
+        responsive: true,
+        scales: { y: { beginAtZero: true } },
+        plugins: { legend: { display: false } }
+      }
+    });
+
+    // Combined Cases & Deaths in India (2020–2024)
+    new Chart(document.getElementById("casesDeathsCombinedChart"), {
+      type: "line",
+      data: {
+        labels: years,
+        datasets: [
+          {
+            label: "Cases (India)",
+            data: indiaCases,
+            borderColor: "rgba(59,130,246,0.9)",
+            backgroundColor: "rgba(59,130,246,0.15)",
+            tension: 0.3,
+            fill: true,
+            pointRadius: 3
+          },
+          {
+            label: "Deaths (India)",
+            data: indiaDeaths,
+            borderColor: "rgba(239,68,68,0.9)",
+            backgroundColor: "rgba(239,68,68,0.15)",
+            tension: 0.3,
+            fill: true,
+            pointRadius: 3
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        scales: {
+          y: {
+            beginAtZero: false
+          }
+        },
+        plugins: {
+          legend: {
+            display: true,
+            labels: {
+              color: "#e5e7eb"
+            }
+          }
+        }
+      }
+    });
+
+    // Total Cases vs Total Deaths in India (2020–2024)
+    new Chart(document.getElementById("totalCasesDeathsBarChart"), {
+      type: "bar",
+      data: {
+        labels: ["Total Cases", "Total Deaths"],
+        datasets: [{
+          label: "Totals 2020–2024 (India)",
+          data: [totalCases, totalDeaths],
+          backgroundColor: [
+            "rgba(59,130,246,0.8)",
+            "rgba(239,68,68,0.8)"
+          ]
+        }]
+      },
+      options: {
+        responsive: true,
+        scales: {
+          y: {
+            beginAtZero: true
+          }
+        },
+        plugins: {
+          legend: {
+            display: false
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>

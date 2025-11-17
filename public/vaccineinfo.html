@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How do vaccines work?</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #0b1120;
+      color: #e5e7eb;
+      line-height: 1.7;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 16px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      color: #e5e7eb;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+    .back-link:hover {
+      background: rgba(15, 23, 42, 0.8);
+    }
+    .page {
+      min-height: 100vh;
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 32px 20px 40px;
+    }
+    header.page-header {
+      grid-column: 1 / -1;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.4);
+      padding-bottom: 18px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .title-block h1 {
+      font-size: clamp(2rem, 3vw, 2.6rem);
+      font-weight: 700;
+      color: #f9fafb;
+      margin-bottom: 4px;
+    }
+    .title-block .date {
+      font-size: 0.9rem;
+      color: #9ca3af;
+    }
+    main.article {
+      background: radial-gradient(circle at top left, #1f2937 0, #020617 55%);
+      padding: 26px 28px 28px;
+      border-radius: 16px;
+      border: 1px solid rgba(30, 64, 175, 0.6);
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.8);
+    }
+    main.article p {
+      margin-bottom: 16px;
+      font-size: 0.98rem;
+    }
+    main.article p.lead {
+      font-size: 1.02rem;
+      color: #d1d5db;
+      margin-bottom: 20px;
+    }
+    main.article strong { color: #e5e7eb; }
+    main.article figure {
+      margin: 18px 0 22px;
+      text-align: center;
+    }
+    main.article figure img {
+      max-width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+    }
+    main.article figure figcaption {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: #9ca3af;
+    }
+    h2.section-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin: 26px 0 14px;
+      color: #f9fafb;
+    }
+    ul.bullets {
+      margin: 0 0 18px 20px;
+      padding-left: 12px;
+    }
+    ul.bullets li { margin-bottom: 8px; }
+
+
+    @media (max-width: 900px) {
+      .page {
+        padding: 20px 14px 28px;
+      }
+      header.page-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="page-header">
+      <div class="title-block">
+        <h1>How do vaccines work?</h1>
+        <div class="date">25 February 2025</div>
+      </div>
+      <a href="index.html" class="back-link">◀ Back to home</a>
+    </header>
+
+    <main class="article" style="max-width: 100%;">
+      <p class="lead">
+        This article is part of a series of explainers on vaccine development and distribution. Learn more about
+        vaccines – from how they work and how they’re made to ensuring safety and equitable access – in WHO’s
+        Vaccines Explained series.
+      </p>
+
+      <p>
+        Germs are all around us, both in our environment and in our bodies. When a person is susceptible and they
+        encounter a harmful organism, it can lead to disease and death.
+      </p>
+
+      <p>
+        The body has many ways of defending itself against <strong>pathogens</strong> (disease-causing organisms). Skin, mucus,
+        and cilia (microscopic hairs that move debris away from the lungs) all work as physical barriers to prevent
+        pathogens from entering the body in the first place.
+      </p>
+
+      <p>
+        When a pathogen does infect the body, our body’s defences, called the immune system, are triggered and the
+        pathogen is attacked and destroyed or overcome.
+      </p>
+
+      <h2 class="section-title">The body's natural response</h2>
+
+      <p>
+        A pathogen is a bacterium, virus, parasite or fungus that can cause disease within the body. Each pathogen is
+        made up of several subparts, usually unique to that specific pathogen and the disease it causes.
+      </p>
+
+      <p>
+        The subpart of a pathogen that causes the formation of antibodies is called an <strong>antigen</strong>. The antibodies
+        produced in response to the pathogen’s antigen are an important part of the immune system.
+      </p>
+
+      <p>
+        You can consider antibodies as the soldiers in your body’s defense system. Each antibody, or soldier, in our
+        system is trained to recognize one specific antigen. We have thousands of different antibodies in our bodies.
+        When the human body is exposed to an antigen for the first time, it takes time for the immune system to respond
+        and produce antibodies specific to that antigen.
+      </p>
+
+      <p>
+        In the meantime, the person is susceptible to becoming ill. Once the antigen-specific antibodies are produced,
+        they work with the rest of the immune system to destroy the pathogen and stop the disease. Antibodies to one
+        pathogen generally don’t protect against another pathogen except when two pathogens are very similar to each
+        other, like cousins.
+      </p>
+
+      <p>
+        Once the body produces antibodies in its primary response to an antigen, it also creates antibody-producing
+        memory cells, which remain alive even after the pathogen is defeated by the antibodies. If the body is exposed
+        to the same pathogen more than once, the antibody response is much faster and more effective than the first time
+        around because the memory cells are ready to pump out antibodies against that antigen.
+      </p>
+
+      <p>
+        This means that if the person is exposed to the dangerous pathogen in the future, their immune system will be
+        able to respond immediately, protecting against disease.
+      </p>
+
+      <figure>
+        <img src="https://www.who.int/images/default-source/vaccines-explained/vaccines-antibody-illustration-01-29-oct7f4a97bd839b4b6996c82c1832a52682.jpg?Status=Master&amp;sfvrsn=d0d1dc56_9" alt="Illustration showing how existing antibodies match specific pathogens and that new pathogens require new antibodies." />
+        <figcaption>Each pathogen has a matching antibody. New pathogens require new, specific antibodies to defeat them.</figcaption>
+      </figure>
+
+      <h2 class="section-title">How vaccines help fight disease</h2>
+
+      <p>
+        Vaccines contain weakened or inactive parts of a particular organism (antigen) that triggers an immune response
+        within the body. Other vaccines contain weakened or reconstituted virus or bacteria as a whole. Newer vaccines
+        contain the blueprint for producing antigens (DNA or RNA) rather than the antigen itself.
+      </p>
+
+      <p>
+        Regardless of whether the vaccine is made up of the antigen itself or the blueprint so that the body will
+        produce the antigen, this weakened version will not cause the disease in the person receiving the vaccine, but
+        it will prompt their immune system to respond much as it would on its first reaction to the actual pathogen.
+      </p>
+
+      <figure>
+        <img src="https://www.who.int/images/default-source/vaccines-explained/vaccines-antibody-illustration-02-29-oct.jpg" alt="Illustration showing how a vaccine trains the body to create a new antibody that fits the pathogen." />
+        <figcaption>A vaccine introduces a safe fragment of the pathogen so the body can build a matching antibody in advance.</figcaption>
+      </figure>
+
+      <p>
+        Some vaccines require multiple doses, given weeks or months apart. This is sometimes needed to allow for the
+        production of long-lived antibodies and development of memory cells. In this way, the body is trained to fight
+        the specific disease-causing organism, building up memory of the pathogen so as to rapidly fight it if and when
+        exposed in the future.
+      </p>
+
+      <h2 class="section-title">Herd immunity</h2>
+
+      <p>
+        When someone is vaccinated, they are very likely to be protected against the targeted disease. But not everyone
+        can be vaccinated. People with underlying health conditions that weaken their immune systems (such as cancer or
+        HIV) or who have severe allergies to some vaccine components may not be able to get vaccinated with certain
+        vaccines. These people can still be protected if they live in and amongst others who are vaccinated.
+      </p>
+
+      <p>
+        When a lot of people in a community are vaccinated, the pathogen has a hard time circulating because most of the
+        people it encounters are immune. So, the more that others are vaccinated, the less likely people who are unable
+        to be protected by vaccines are at risk of even being exposed to the harmful pathogens. This is called
+        <strong>herd immunity</strong>.
+      </p>
+
+      <p>
+        This is especially important for those people who not only can’t be vaccinated but may be more susceptible to
+        the diseases we vaccinate against. No single vaccine provides 100% protection, and herd immunity does not
+        provide full protection to those who cannot safely be vaccinated. But with herd immunity, these people will have
+        substantial protection, thanks to those around them being vaccinated.
+      </p>
+
+      <p>
+        Vaccinating not only protects yourself but also protects those in the community who are unable to be vaccinated.
+        If you are able to, get vaccinated.
+      </p>
+
+      <h2 class="section-title">Vaccines: powerful tools in wiping out disease</h2>
+
+      <p>
+        Throughout history, humans have successfully developed vaccines for a number of life-threatening diseases,
+        including smallpox, meningitis, tetanus, measles and wild poliovirus. Building on the success of smallpox
+        eradication – certified by WHO in 1980 after global vaccination and surveillance efforts – global initiatives to
+        wipe out or control other diseases, such as polio, have made important progress in disease reduction.
+      </p>
+
+      <p>
+        In the early 1900s, polio was a worldwide disease, paralysing hundreds of thousands of people every year. By
+        1950, two effective vaccines against the disease had been developed. But vaccination in some parts of the world
+        was still not common enough to stop the spread of polio, particularly in Africa.
+      </p>
+
+      <p>
+        In the 1980s, a united worldwide effort to eradicate polio from the planet began. Over many years and several
+        decades, polio vaccination, using routine immunization visits and mass vaccination campaigns, has taken place in
+        all continents. Millions of people, mostly children, have been vaccinated and in August 2020, the African
+        continent was certified wild poliovirus free, joining all other parts of the world except Pakistan and
+        Afghanistan, where polio has not yet been eradicated.
+      </p>
+
+      <p>
+        Countries have also made significant progress in eliminating measles, a highly contagious disease. Before the
+        measles vaccine was introduced in 1963, major epidemics occurred every few years, causing an estimated 2.6
+        million deaths annually, mostly among young children.
+      </p>
+
+      <p>
+        Between 2000 and 2023, measles vaccination prevented an estimated 60 million deaths. However, outbreaks still
+        occur in areas with unvaccinated children. Ensuring high vaccination coverage remains the best way to protect
+        against the disease and prevent its spread.
+      </p>
+
+      <h2 class="section-title">Vaccination builds stronger communities</h2>
+
+      <p>
+        By preventing disease, vaccines contribute to healthier and more productive communities.
+      </p>
+
+      <p>
+        Vaccination eases the strain on families and healthcare systems by reducing hospital visits and medical costs.
+        Healthy children can attend school regularly, learn better and grow up ready to reach their full potential.
+        Vaccines also help adults stay healthy and live a full life, supporting their goals at work and in caring for
+        loved ones.
+      </p>
+
+      <p>
+        Vaccination helps to build a fairer society, giving everyone a better chance to thrive.
+      </p>
+    </main>
+
+  </div>
+</body>
+</html>

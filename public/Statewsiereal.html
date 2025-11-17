@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COVID-19 Statewise Status</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+function filterTable() {
+  const input = document.getElementById("searchInput").value.toLowerCase();
+  document.querySelectorAll("#covidTable tbody tr").forEach(row => {
+    const state = row.cells[1].textContent.toLowerCase();
+    row.style.display = state.includes(input) ? "" : "none";
+  });
+}
+
+function showPopup(state, active, cured, deaths) {
+  document.getElementById('modalState').textContent = state;
+  document.getElementById('modalActive').textContent = active;
+  document.getElementById('modalCured').textContent = cured;
+  document.getElementById('modalDeaths').textContent = deaths;
+  document.getElementById('stateModal').classList.remove('hidden');
+}
+
+function closePopup() {
+  document.getElementById('stateModal').classList.add('hidden');
+}
+</script>
+</head>
+<body class="bg-gray-100">
+
+<header class="bg-indigo-600 text-white py-4 shadow-md">
+  <div class="container mx-auto flex justify-between items-center px-4">
+    <h1 class="text-2xl font-bold">COVID-19 Statewise Status</h1>
+    <div class="flex gap-2">
+      <a href="index.html" class="bg-white text-indigo-600 font-semibold px-4 py-2 rounded shadow hover:bg-gray-200">
+        Back to Dashboard
+      </a>
+    </div>
+  </div>
+</header>
+
+<div class="container mx-auto mt-6 px-4">
+  <p class="text-gray-700 font-medium mb-4">
+    COVID-19 INDIA as on : <span class="font-bold">26 September 2025, 08:00 IST (GMT+5:30)</span>
+  </p>
+
+  <div class="mb-4">
+    <input type="text" id="searchInput" onkeyup="filterTable()" placeholder="Search State / UT..."
+      class="w-full md:w-1/3 px-4 py-2 border border-gray-300 rounded shadow-sm focus:ring-2 focus:ring-indigo-500" />
+  </div>
+
+  <div class="overflow-x-auto">
+    <table id="covidTable" class="min-w-full bg-white border border-gray-300 shadow-lg rounded-lg">
+      <thead class="bg-indigo-600 text-white">
+        <tr>
+          <th class="px-4 py-2 border">S. No.</th>
+          <th class="px-4 py-2 border">State / UT</th>
+          <th class="px-4 py-2 border">Active</th>
+          <th class="px-4 py-2 border">Cured</th>
+          <th class="px-4 py-2 border">Deaths</th>
+        </tr>
+      </thead>
+
+      <tbody class="text-gray-700">
+
+        <tr onclick="showPopup('Andhra Pradesh',0,323,0)" class="cursor-pointer hover:bg-gray-100"><td>1</td><td>Andhra Pradesh</td><td>0</td><td>323</td><td>0</td></tr>
+        <tr onclick="showPopup('Arunachal Pradesh',0,3,0)" class="cursor-pointer hover:bg-gray-100"><td>2</td><td>Arunachal Pradesh</td><td>0</td><td>3</td><td>0</td></tr>
+        <tr onclick="showPopup('Assam',0,213,0)" class="cursor-pointer hover:bg-gray-100"><td>3</td><td>Assam</td><td>0</td><td>213</td><td>0</td></tr>
+        <tr onclick="showPopup('Bihar',0,145,0)" class="cursor-pointer hover:bg-gray-100"><td>4</td><td>Bihar</td><td>0</td><td>145</td><td>0</td></tr>
+        <tr onclick="showPopup('Chandigarh',0,18,0)" class="cursor-pointer hover:bg-gray-100"><td>5</td><td>Chandigarh</td><td>0</td><td>18</td><td>0</td></tr>
+        <tr onclick="showPopup('Chhattisgarh',0,242,6)" class="cursor-pointer hover:bg-gray-100"><td>6</td><td>Chhattisgarh</td><td>0</td><td>242</td><td>6</td></tr>
+        <tr onclick="showPopup('Delhi',2,4146,26)" class="cursor-pointer hover:bg-gray-100"><td>7</td><td>Delhi</td><td>2</td><td>4146</td><td>26</td></tr>
+        <tr onclick="showPopup('Goa',0,29,0)" class="cursor-pointer hover:bg-gray-100"><td>8</td><td>Goa</td><td>0</td><td>29</td><td>0</td></tr>
+        <tr onclick="showPopup('Gujarat',0,3677,2)" class="cursor-pointer hover:bg-gray-100"><td>9</td><td>Gujarat</td><td>0</td><td>3677</td><td>2</td></tr>
+        <tr onclick="showPopup('Haryana',0,671,5)" class="cursor-pointer hover:bg-gray-100"><td>10</td><td>Haryana</td><td>0</td><td>671</td><td>5</td></tr>
+        <tr onclick="showPopup('Himachal Pradesh',0,10,0)" class="cursor-pointer hover:bg-gray-100"><td>11</td><td>Himachal Pradesh</td><td>0</td><td>10</td><td>0</td></tr>
+        <tr onclick="showPopup('Jammu and Kashmir',4,168,1)" class="cursor-pointer hover:bg-gray-100"><td>12</td><td>Jammu and Kashmir</td><td>4</td><td>168</td><td>1</td></tr>
+        <tr onclick="showPopup('Jharkhand',0,81,1)" class="cursor-pointer hover:bg-gray-100"><td>13</td><td>Jharkhand</td><td>0</td><td>81</td><td>1</td></tr>
+        <tr onclick="showPopup('Karnataka',1,2991,11)" class="cursor-pointer hover:bg-gray-100"><td>14</td><td>Karnataka</td><td>1</td><td>2991</td><td>11</td></tr>
+        <tr onclick="showPopup('Kerala',1,8740,58)" class="cursor-pointer hover:bg-gray-100"><td>15</td><td>Kerala</td><td>1</td><td>8740</td><td>58</td></tr>
+        <tr onclick="showPopup('Ladakh',0,5,0)" class="cursor-pointer hover:bg-gray-100"><td>16</td><td>Ladakh</td><td>0</td><td>5</td><td>0</td></tr>
+        <tr onclick="showPopup('Madhya Pradesh',0,343,11)" class="cursor-pointer hover:bg-gray-100"><td>17</td><td>Madhya Pradesh</td><td>0</td><td>343</td><td>11</td></tr>
+        <tr onclick="showPopup('Maharashtra',7,2723,46)" class="cursor-pointer hover:bg-gray-100"><td>18</td><td>Maharashtra</td><td>7</td><td>2723</td><td>46</td></tr>
+        <tr onclick="showPopup('Manipur',0,366,0)" class="cursor-pointer hover:bg-gray-100"><td>19</td><td>Manipur</td><td>0</td><td>366</td><td>0</td></tr>
+        <tr onclick="showPopup('Meghalaya',0,1,0)" class="cursor-pointer hover:bg-gray-100"><td>20</td><td>Meghalaya</td><td>0</td><td>1</td><td>0</td></tr>
+        <tr onclick="showPopup('Mizoram',1,39,0)" class="cursor-pointer hover:bg-gray-100"><td>21</td><td>Mizoram</td><td>1</td><td>39</td><td>0</td></tr>
+        <tr onclick="showPopup('Nagaland',0,3,0)" class="cursor-pointer hover:bg-gray-100"><td>22</td><td>Nagaland</td><td>0</td><td>3</td><td>0</td></tr>
+        <tr onclick="showPopup('Odisha',0,176,0)" class="cursor-pointer hover:bg-gray-100"><td>23</td><td>Odisha</td><td>0</td><td>176</td><td>0</td></tr>
+        <tr onclick="showPopup('Puducherry',0,128,0)" class="cursor-pointer hover:bg-gray-100"><td>24</td><td>Puducherry</td><td>0</td><td>128</td><td>0</td></tr>
+        <tr onclick="showPopup('Punjab',0,274,6)" class="cursor-pointer hover:bg-gray-100"><td>25</td><td>Punjab</td><td>0</td><td>274</td><td>6</td></tr>
+        <tr onclick="showPopup('Rajasthan',1,831,3)" class="cursor-pointer hover:bg-gray-100"><td>26</td><td>Rajasthan</td><td>1</td><td>831</td><td>3</td></tr>
+        <tr onclick="showPopup('Sikkim',0,287,1)" class="cursor-pointer hover:bg-gray-100"><td>27</td><td>Sikkim</td><td>0</td><td>287</td><td>1</td></tr>
+        <tr onclick="showPopup('Tamil Nadu',2,1229,7)" class="cursor-pointer hover:bg-gray-100"><td>28</td><td>Tamil Nadu</td><td>2</td><td>1229</td><td>7</td></tr>
+        <tr onclick="showPopup('Telangana',0,33,0)" class="cursor-pointer hover:bg-gray-100"><td>29</td><td>Telangana</td><td>0</td><td>33</td><td>0</td></tr>
+        <tr onclick="showPopup('Tripura',0,31,0)" class="cursor-pointer hover:bg-gray-100"><td>30</td><td>Tripura</td><td>0</td><td>31</td><td>0</td></tr>
+        <tr onclick="showPopup('Uttarakhand',0,125,0)" class="cursor-pointer hover:bg-gray-100"><td>31</td><td>Uttarakhand</td><td>0</td><td>125</td><td>0</td></tr>
+        <tr onclick="showPopup('Uttar Pradesh',1,1174,2)" class="cursor-pointer hover:bg-gray-100"><td>32</td><td>Uttar Pradesh</td><td>1</td><td>1174</td><td>2</td></tr>
+        <tr onclick="showPopup('West Bengal',3,1180,1)" class="cursor-pointer hover:bg-gray-100"><td>33</td><td>West Bengal</td><td>3</td><td>1180</td><td>1</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Modal -->
+<div id="stateModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+  <div class="bg-gray-900 text-gray-100 rounded-2xl w-96 p-6 shadow-2xl border-2 border-indigo-500 animate-fadeIn">
+    <h2 class="text-2xl font-bold mb-4 border-b border-indigo-500 pb-2 text-center">State: <span id="modalState"></span></h2>
+    <div class="space-y-2 text-lg">
+      <p><span class="font-semibold text-yellow-400">Active Cases:</span> <span id="modalActive"></span></p>
+      <p><span class="font-semibold text-green-400">Cured/Discharged:</span> <span id="modalCured"></span></p>
+      <p><span class="font-semibold text-red-500">Deaths:</span> <span id="modalDeaths"></span></p>
+    </div>
+    <button onclick="closePopup()"
+      class="mt-6 w-full bg-indigo-500 hover:bg-indigo-600 text-white py-2 rounded-xl font-semibold shadow-lg transition duration-300">
+      Close
+    </button>
+  </div>
+</div>
+
+<style>
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fadeIn {
+  animation: fadeIn 0.3s ease-out;
+}
+</style>
+
+</body>
+</html>

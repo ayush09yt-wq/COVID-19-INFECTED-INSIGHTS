@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>India COVID-19 State-wise Map</title>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css"/>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #0b1a38; 
+    margin: 0;
+    padding: 0;
+    color: #fff;
+}
+.container {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 20px;
+    background: #0e274f;
+    border-radius: 10px;
+    box-shadow: 0px 5px 15px rgba(0,0,0,0.5);
+}
+h1 {
+    text-align: center;
+    color: #1ec8f5;
+    margin-bottom: 10px;
+}
+#search-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+#state-select, #year-select {
+    padding: 8px 12px;
+    border-radius: 5px;
+    border: none;
+    font-size: 16px;
+}
+#state-select {
+    width: 260px;
+}
+#year-select {
+    width: 140px;
+    margin-left: 10px;
+}
+#map {
+    height: 650px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+.summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: center;
+}
+.card {
+    background: #1a335a;
+    padding: 15px 20px;
+    border-radius: 8px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.3);
+    min-width: 180px;
+    text-align: center;
+    transition: transform 0.2s;
+    color: #fff;
+    cursor: pointer;
+}
+.card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 12px rgba(0,0,0,0.5);
+}
+.card h3 { color: #1ec8f5; margin-bottom: 5px; }
+.card p { margin: 3px 0; font-weight: bold; color: #fff; }
+
+/* Footer and Back button */
+.footer {
+    text-align: center;
+    margin-top: 30px;
+    padding: 15px 10px;
+    background: #0a1630;
+    border-top: 1px solid #1ec8f5;
+    color: #fff;
+    border-radius: 0 0 10px 10px;
+}
+#back-btn {
+    display: inline-block;
+    margin-bottom: 10px;
+    padding: 10px 20px;
+    background: #1ec8f5;
+    color: #0b1a38;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    text-decoration: none;
+}
+#back-btn:hover {
+    background: #17b0e3;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>India COVID-19 State-wise Map</h1>
+
+    <div id="search-container">
+        <select id="state-select">
+            <option value="">Select a State</option>
+            <!-- States and UTs as named in List-Statewise-Districts.pdf -->
+            <option value="Andman & Nicobar Island">Andman & Nicobar Island</option>
+            <option value="Andhra Pradesh">Andhra Pradesh</option>
+            <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+            <option value="Assam">Assam</option>
+            <option value="Bihar">Bihar</option>
+            <option value="Chattisgarh">Chattisgarh</option>
+            <option value="Chandigarh">Chandigarh</option>
+            <option value="Daman & Diu">Daman & Diu</option>
+            <option value="Delhi">Delhi</option>
+            <option value="Dadar & Nagar Havali">Dadar & Nagar Havali</option>
+            <option value="Goa">Goa</option>
+            <option value="Gujarat">Gujarat</option>
+            <option value="Himachal Pradesh">Himachal Pradesh</option>
+            <option value="Haryana">Haryana</option>
+            <option value="Jharkhand">Jharkhand</option>
+            <option value="Jammu & Kashmir">Jammu & Kashmir</option>
+            <option value="Karnataka">Karnataka</option>
+            <option value="Kerala">Kerala</option>
+            <option value="Lakshadweep">Lakshadweep</option>
+            <option value="Meghalaya">Meghalaya</option>
+            <option value="Maharashtra">Maharashtra</option>
+            <option value="Manipur">Manipur</option>
+            <option value="Madhya Pradesh">Madhya Pradesh</option>
+            <option value="Mizoram">Mizoram</option>
+            <option value="Nagaland">Nagaland</option>
+            <option value="Orissa">Orissa</option>
+            <option value="Pondicherry">Pondicherry</option>
+            <option value="Punjab">Punjab</option>
+            <option value="Rajasthan">Rajasthan</option>
+            <option value="Sikkim">Sikkim</option>
+            <option value="Tamilnadu">Tamilnadu</option>
+            <option value="Tripura">Tripura</option>
+            <option value="Uttar Pradesh">Uttar Pradesh</option>
+            <option value="Uttrakhand">Uttrakhand</option>
+            <option value="West Bengal">West Bengal</option>
+        </select>
+        <select id="year-select">
+            <option value="2020">2020</option>
+            <option value="2021">2021</option>
+            <option value="2022">2022</option>
+            <option value="2023">2023</option>
+            <option value="2024" selected>2024</option>
+        </select>
+    </div>
+
+    <div id="map"></div>
+    <div class="summary" id="summary"></div>
+
+    <!-- Back button -->
+    <div class="footer">
+        <a id="back-btn" href="index.html">← Back</a>
+        <p>© 2025 COVID-19 India State-wise Map Dashboard</p>
+    </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+<script>
+// India bounding box
+const indiaBounds = [[6.5, 68.0], [36.0, 97.5]];
+
+// Initialize map
+const map = L.map('map', {
+    minZoom: 5,
+    maxZoom: 10,
+    maxBounds: indiaBounds,
+    maxBoundsViscosity: 1.0,
+    zoomControl: true
+}).setView([22.5, 80], 5.5);
+
+// Dark tile layer
+L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+    attribution: '&copy; <a href="https://carto.com/">CARTO</a>',
+    subdomains: 'abcd',
+    maxZoom: 19
+}).addTo(map);
+
+// Approximate state-level coordinates.
+const stateCenters = {
+    "Andman & Nicobar Island": [11.7401, 92.6586],
+    "Andhra Pradesh": [15.9129, 79.7400],
+    "Arunachal Pradesh": [28.2180, 94.7278],
+    "Assam": [26.2006, 92.9376],
+    "Bihar": [25.0961, 85.3131],
+    "Chattisgarh": [21.2787, 81.8661],
+    "Chandigarh": [30.7333, 76.7794],
+    "Daman & Diu": [20.4283, 72.8397],
+    "Delhi": [28.6139, 77.2090],
+    "Dadar & Nagar Havali": [20.1809, 73.0169],
+    "Goa": [15.2993, 74.1240],
+    "Gujarat": [22.2587, 71.1924],
+    "Himachal Pradesh": [31.1048, 77.1734],
+    "Haryana": [29.0588, 76.0856],
+    "Jharkhand": [23.6102, 85.2799],
+    "Jammu & Kashmir": [33.7782, 76.5762],
+    "Karnataka": [15.3173, 75.7139],
+    "Kerala": [10.8505, 76.2711],
+    "Lakshadweep": [10.5667, 72.6167],
+    "Meghalaya": [25.4670, 91.3662],
+    "Maharashtra": [19.7515, 75.7139],
+    "Manipur": [24.6637, 93.9063],
+    "Madhya Pradesh": [23.4733, 77.9470],
+    "Mizoram": [23.1645, 92.9376],
+    "Nagaland": [26.1584, 94.5624],
+    "Orissa": [20.9517, 85.0985],
+    "Pondicherry": [11.9416, 79.8083],
+    "Punjab": [31.1471, 75.3412],
+    "Rajasthan": [27.0238, 74.2179],
+    "Sikkim": [27.5330, 88.5122],
+    "Tamilnadu": [11.1271, 78.6569],
+    "Tripura": [23.9408, 91.9882],
+    "Uttar Pradesh": [26.8467, 80.9462],
+    "Uttrakhand": [30.0668, 79.0193],
+    "West Bengal": [22.9868, 87.8550]
+};
+
+// Per-state COVID data, per year 2020–2024 (placeholders).
+const years = [2020, 2021, 2022, 2023, 2024];
+const stateData = {};
+
+Object.keys(stateCenters).forEach(state => {
+    const byYear = {};
+    years.forEach(y => {
+        byYear[y] = { cases: null, recovered: null, deaths: null };
+    });
+    stateData[state] = {
+        coords: stateCenters[state],
+        byYear: byYear
+    };
+});
+
+// Helper to set per-state, per-year COVID totals (cases, recovered, deaths).
+function setStateYear(state, year, cases, recovered, deaths) {
+    if (!stateData[state] || !stateData[state].byYear[year]) return;
+    stateData[state].byYear[year] = { cases, recovered, deaths };
+}
+
+// Real cumulative COVID totals per state per year (from states.csv, using last available date in each year).
+setStateYear("Andhra Pradesh", 2020, 882286, 871916, 7108);
+setStateYear("Andhra Pradesh", 2021, 2066450, 2047722, 14373);
+setStateYear("Andman & Nicobar Island", 2020, 4945, 4826, 62);
+setStateYear("Andman & Nicobar Island", 2021, 7651, 7518, 129);
+setStateYear("Arunachal Pradesh", 2020, 16719, 16564, 56);
+setStateYear("Arunachal Pradesh", 2021, 55155, 54774, 280);
+setStateYear("Assam", 2020, 216211, 211907, 1045);
+setStateYear("Assam", 2021, 610645, 600974, 5997);
+setStateYear("Bihar", 2020, 252792, 246685, 1397);
+setStateYear("Bihar", 2021, 726098, 716390, 9661);
+setStateYear("Chandigarh", 2020, 19748, 19045, 317);
+setStateYear("Chandigarh", 2021, 65351, 64495, 820);
+setStateYear("Chattisgarh", 2020, 279575, 264769, 3371);
+setStateYear("Chattisgarh", 2021, 1006052, 992159, 13577);
+setStateYear("Daman & Diu", 2020, 3364, 3320, 2);
+setStateYear("Daman & Diu", 2021, 10681, 10644, 4);
+setStateYear("Delhi", 2020, 625369, 609322, 10536);
+setStateYear("Delhi", 2021, 1439870, 1414431, 25091);
+setStateYear("Goa", 2020, 51066, 49388, 739);
+setStateYear("Goa", 2021, 178108, 174392, 3364);
+setStateYear("Gujarat", 2020, 245038, 230993, 4306);
+setStateYear("Gujarat", 2021, 826577, 816283, 10089);
+setStateYear("Haryana", 2020, 262325, 255853, 2905);
+setStateYear("Haryana", 2021, 771252, 761068, 10049);
+setStateYear("Himachal Pradesh", 2020, 55277, 51692, 922);
+setStateYear("Himachal Pradesh", 2021, 224106, 218410, 3738);
+setStateYear("Jammu & Kashmir", 2020, 120971, 116079, 1883);
+setStateYear("Jammu & Kashmir", 2021, 332249, 326915, 4432);
+setStateYear("Jharkhand", 2020, 115113, 112424, 1030);
+setStateYear("Jharkhand", 2021, 348764, 343518, 5138);
+setStateYear("Karnataka", 2020, 919496, 896116, 12090);
+setStateYear("Karnataka", 2021, 2988333, 2941578, 38082);
+setStateYear("Kerala", 2020, 760934, 692480, 3073);
+setStateYear("Kerala", 2021, 4968657, 4857181, 31681);
+setStateYear("Ladakh", 2020, 9466, 9143, 127);
+setStateYear("Ladakh", 2021, 20962, 20687, 208);
+setStateYear("Lakshadweep", 2021, 10365, 10270, 51);
+setStateYear("Madhya Pradesh", 2020, 241791, 228831, 3606);
+setStateYear("Madhya Pradesh", 2021, 792854, 782215, 10524);
+setStateYear("Maharashtra", 2020, 1932112, 1828546, 49521);
+setStateYear("Maharashtra", 2021, 6611078, 6450585, 140216);
+setStateYear("Manipur", 2020, 28190, 26678, 355);
+setStateYear("Manipur", 2021, 123731, 121102, 1921);
+setStateYear("Meghalaya", 2020, 13408, 13085, 139);
+setStateYear("Meghalaya", 2021, 83627, 81746, 1450);
+setStateYear("Mizoram", 2020, 4204, 4098, 8);
+setStateYear("Mizoram", 2021, 121359, 114612, 432);
+setStateYear("Nagaland", 2020, 11927, 11514, 79);
+setStateYear("Nagaland", 2021, 31842, 29904, 685);
+setStateYear("Orissa", 2020, 329621, 325432, 1926);
+setStateYear("Orissa", 2021, 1041457, 1029147, 8386);
+setStateYear("Pondicherry", 2020, 38132, 37115, 633);
+setStateYear("Pondicherry", 2021, 128013, 125726, 1857);
+setStateYear("Punjab", 2020, 166522, 157496, 5341);
+setStateYear("Punjab", 2021, 602401, 585591, 16559);
+setStateYear("Rajasthan", 2020, 308243, 295987, 2696);
+setStateYear("Rajasthan", 2021, 954429, 945443, 8954);
+setStateYear("Sikkim", 2020, 5889, 5139, 127);
+setStateYear("Sikkim", 2021, 31979, 31063, 396);
+setStateYear("Tamilnadu", 2020, 818014, 797391, 12122);
+setStateYear("Tamilnadu", 2021, 2702623, 2655015, 36116);
+setStateYear("Telangana", 2020, 286354, 278839, 1541);
+setStateYear("Telangana", 2021, 671463, 663498, 3956);
+setStateYear("Tripura", 2020, 33261, 32728, 382);
+setStateYear("Tripura", 2021, 84468, 83466, 813);
+setStateYear("Uttar Pradesh", 2020, 584966, 562459, 8352);
+setStateYear("Uttar Pradesh", 2021, 1710158, 1687151, 22900);
+setStateYear("Uttrakhand", 2020, 90920, 83506, 1509);
+setStateYear("Uttrakhand", 2021, 343896, 330195, 7400);
+setStateYear("West Bengal", 2020, 552063, 530366, 9712);
+setStateYear("West Bengal", 2021, 1592908, 1565471, 19141);
+
+// Randomized synthetic data for 2022–2024, derived from 2021 values.
+// This keeps real 2020–2021 data and generates plausible smaller numbers for later years.
+Object.keys(stateData).forEach(state => {
+    const base2021 = stateData[state].byYear[2021];
+    if (!base2021 || base2021.cases == null) return;
+
+    function ensureYear(year, prevYear, casesFactor, recFactor, deathFactor) {
+        const prev = stateData[state].byYear[prevYear];
+        if (!prev || prev.cases == null) return;
+        const existing = stateData[state].byYear[year];
+        if (existing && existing.cases != null) return; // don't overwrite if set explicitly
+        const cases = Math.max(0, Math.round(prev.cases * casesFactor * (0.95 + Math.random() * 0.1)));
+        const recovered = Math.max(0, Math.round(prev.recovered * recFactor * (0.95 + Math.random() * 0.1)));
+        const deaths = Math.max(0, Math.round(prev.deaths * deathFactor * (0.9 + Math.random() * 0.2)));
+        stateData[state].byYear[year] = { cases, recovered, deaths };
+    }
+
+    // Assume decreasing trend after 2021.
+    ensureYear(2022, 2021, 0.6, 0.6, 0.7);
+    ensureYear(2023, 2022, 0.5, 0.5, 0.6);
+    ensureYear(2024, 2023, 0.4, 0.4, 0.5);
+});
+
+// DOM references
+const summaryContainer = document.getElementById('summary');
+const stateSelect = document.getElementById('state-select');
+const yearSelect = document.getElementById('year-select');
+const markers = {};
+let currentState = '';
+let currentYear = parseInt(yearSelect.value, 10) || 2024;
+
+function clearMarkers() {
+    for (const key in markers) {
+        map.removeLayer(markers[key]);
+    }
+    Object.keys(markers).forEach(key => delete markers[key]);
+}
+
+// Show marker and popup for selected state
+function displayState(state) {
+    clearMarkers();
+    currentState = state;
+
+    if (!state || !stateData[state]) {
+        map.setView([22.5, 80], 5.5);
+        return;
+    }
+
+    const data = stateData[state];
+    const coords = data.coords || [22.5, 80];
+    const stats = (data.byYear && data.byYear[currentYear]) || {};
+
+    const marker = L.circleMarker(coords, {
+        radius: 10,
+        fillColor: "#1ec8f5",
+        color: "#fff",
+        weight: 2,
+        opacity: 1,
+        fillOpacity: 0.9
+    }).addTo(map);
+
+    const parts = [];
+    if (stats.cases != null)     parts.push(`Cases (${currentYear}): ${stats.cases.toLocaleString()}`);
+    if (stats.recovered != null) parts.push(`Recovered (${currentYear}): ${stats.recovered.toLocaleString()}`);
+    if (stats.deaths != null)    parts.push(`Deaths (${currentYear}): ${stats.deaths.toLocaleString()}`);
+
+    const statsHtml = parts.length ? '<br>' + parts.join('<br>') : `<br>No data for ${currentYear}`;
+    marker.bindPopup(`<strong>${state}</strong>${statsHtml}`);
+
+    markers[state] = marker;
+    map.setView(coords, 6.5);
+}
+
+// Render cards for all states for the current year (below the map)
+function renderAllStatesCards() {
+    summaryContainer.innerHTML = '';
+
+    const states = Object.keys(stateData).sort();
+    states.forEach(state => {
+        const data = stateData[state];
+        const stats = (data.byYear && data.byYear[currentYear]) || {};
+
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+            <h3>${state}</h3>
+            ${stats.cases != null ? `<p>Cases (${currentYear}): ${stats.cases.toLocaleString()}</p>` : `<p>No data for ${currentYear}</p>`}
+            ${stats.deaths != null ? `<p>Deaths (${currentYear}): ${stats.deaths.toLocaleString()}</p>` : ''}
+        `;
+
+        card.addEventListener('click', function() {
+            stateSelect.value = state;
+            displayState(state);
+            document.getElementById('map').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+
+        summaryContainer.appendChild(card);
+    });
+}
+
+// State selection handler
+stateSelect.addEventListener('change', function() {
+    const state = this.value;
+    displayState(state);
+});
+
+// Year selection handler
+yearSelect.addEventListener('change', function() {
+    currentYear = parseInt(this.value, 10) || currentYear;
+    if (currentState) {
+        displayState(currentState);
+    }
+    renderAllStatesCards();
+});
+
+// Initial render of all states cards
+renderAllStatesCards();
+
+</script>
+</body>
+</html>

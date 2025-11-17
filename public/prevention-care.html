@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COVID-19 Information</title>
+<style>
+/* ---------------- Reset ---------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* ---------------- Body ---------------- */
+body {
+  min-height: 100vh;
+  background: #0f172a; /* Dark background */
+  color: #cbd5e1;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* ---------------- Content Container ---------------- */
+.content-container {
+  position: relative;
+  max-width: 1600px;
+  margin: 50px auto;
+  padding: 40px;
+  background: rgba(255, 255, 255, 0.08); /* glass effect */
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+}
+
+/* ---------------- Section Styling ---------------- */
+section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 30px;
+  background: rgba(220,38,38,0.7); /* darker red */
+  border-radius: 20px;
+  margin-bottom: 30px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+@media(min-width:768px){
+  section { flex-direction: row; }
+}
+section img {
+  width: 12rem;
+  height: 12rem;
+  border-radius: 15px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+section div h2 {
+  font-size: 1.8rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+  padding-bottom: 5px;
+  border-bottom: 2px solid #fca5a5;
+}
+.section-header-row {
+  display: flex;
+  align-items: baseline;
+  gap: 24px;
+}
+.more-link {
+  font-size: inherit;
+  font-weight: inherit;
+  color: inherit;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.more-link span.arrow {
+  font-size: 1.1rem;
+}
+.more-link:hover { text-decoration: underline; }
+section div ul {
+  list-style-type: disc;
+  padding-left: 20px;
+}
+section div ul li {
+  margin-bottom: 8px;
+}
+
+/* ---------------- Links ---------------- */
+a.button {
+  display: inline-block;
+  background-color: #ef4444;
+  color: #fff;
+  font-weight: 600;
+  padding: 12px 20px;
+  border-radius: 12px;
+  text-decoration: none;
+  transition: 0.3s;
+}
+a.button:hover {
+  background-color: #b91c1c;
+  transform: scale(1.05);
+}
+
+/* ---------------- Header & Footer ---------------- */
+header {
+  text-align: center;
+  padding: 30px 0;
+}
+header h1 { font-size: 2.5rem; color: #f87171; margin-bottom: 10px; }
+header p { font-size: 1.2rem; color: #93c5fd; }
+
+footer {
+  text-align: center;
+  padding: 20px 0;
+  margin-top: 40px;
+  background-color: #0f172a;
+  color: #93c5fd;
+}
+
+/* ---------------- Back Button ---------------- */
+.back-button { text-align: center; margin-top: 20px; }
+
+/* ---------------- Responsive ---------------- */
+@media(max-width:768px){
+  .content-container { margin: 70px 15px; padding: 20px; }
+  header h1 { font-size: 1.8rem; }
+  header p { font-size: 16px; }
+  section img { width: 10rem; height: 10rem; }
+  section div h2 { font-size: 1.5rem; }
+}
+@media(max-width:480px){
+  .content-container { margin: 50px 10px; padding: 15px; }
+  header h1 { font-size: 1.5rem; }
+  header p { font-size: 14px; }
+  section img { width: 8rem; height: 8rem; }
+  section div h2 { font-size: 1.3rem; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>COVID-19 Information Portal</h1>
+  <p>Prevention, Cure, and Vaccination Guidance</p>
+</header>
+
+<div class="content-container">
+
+  <!-- Prevention Section -->
+  <section>
+    <img src="https://cdn.expresshealthcare.in/wp-content/uploads/2020/05/23152943/eh-covid19-protection.jpg" alt="Prevention">
+    <div>
+      <h2>Prevention</h2>
+      <ul>
+        <li>Wear a mask in crowded or enclosed places.</li>
+        <li>Wash your hands frequently with soap for at least 20 seconds.</li>
+        <li>Maintain social distancing of at least 6 feet.</li>
+        <li>Avoid touching your face, nose, and eyes.</li>
+        <li>Stay home if you feel unwell or have symptoms.</li>
+        <li>Follow local health guidelines and advisories.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Cure & Care Section -->
+  <section>
+    <img src="cure and care.png" alt="Cure & Care COVID-19 illustration">
+    <div>
+      <h2>Cure & Care</h2>
+      <ul>
+        <li>Rest and stay hydrated.</li>
+        <li>Monitor your symptoms closely.</li>
+        <li>Use over-the-counter medicines to reduce fever and pain.</li>
+        <li>Seek medical attention if you have difficulty breathing or persistent chest pain.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Symptoms Section -->
+  <section>
+    <img src="https://cdn-icons-png.flaticon.com/512/2785/2785819.png" alt="COVID-19 Symptoms">
+    <div>
+      <h2>COVID-19 Symptoms</h2>
+      <p style="margin-bottom:10px;">
+        COVID-19 affects different people in different ways. Most infected people will develop mild to moderate illness and
+        recover without hospitalization.
+      </p>
+      <h3 style="margin:8px 0;">Most common symptoms:</h3>
+      <ul>
+        <li>Fever</li>
+        <li>Cough</li>
+        <li>Tiredness</li>
+        <li>Loss of taste or smell</li>
+      </ul>
+      <h3 style="margin:12px 0 8px;">Less common symptoms:</h3>
+      <ul>
+        <li>Sore throat</li>
+        <li>Headache</li>
+        <li>Aches and pains</li>
+        <li>Diarrhoea</li>
+        <li>A rash on skin, or discolouration of fingers or toes</li>
+        <li>Red or irritated eyes</li>
+      </ul>
+      <h3 style="margin:12px 0 8px;">Serious symptoms:</h3>
+      <ul>
+        <li>Difficulty breathing or shortness of breath</li>
+        <li>Loss of speech or mobility, or confusion</li>
+        <li>Chest pain</li>
+      </ul>
+      <p style="margin-top:10px;">
+        Seek immediate medical attention if you have serious symptoms. Always call before visiting your doctor or health
+        facility. People with mild symptoms who are otherwise healthy should manage their symptoms at home.
+      </p>
+      <p style="margin-top:6px;">
+        On average it takes 5–6 days from when someone is infected with the virus for symptoms to show, however it can take
+        up to 14 days.
+      </p>
+    </div>
+  </section>
+
+  <!-- Vaccination Section -->
+  <section>
+    <img src="https://cdn-icons-png.flaticon.com/512/7815/7815990.png" alt="Vaccination">
+    <div>
+      <div class="section-header-row">
+        <h2>Vaccination</h2>
+        <a href="vaccineinfo.html" class="more-link">More about vaccines <span class="arrow">▶</span></a>
+      </div>
+      <ul>
+        <li>Get vaccinated as per the local health authority guidelines.</li>
+        <li>Complete all recommended doses for maximum protection.</li>
+        <li>Continue following preventive measures even after vaccination.</li>
+      </ul>
+      <a href="https://www.cowin.gov.in/" target="_blank" class="button">Register for Vaccination</a>
+    </div>
+  </section>
+
+  <!-- Back Button -->
+  <div class="back-button">
+    <a href="index.html" class="button">← Back to Home</a>
+  </div>
+
+</div>
+
+<footer>
+  &copy; 2025 COVID-19 Info Portal | Stay Safe
+</footer>
+
+</body>
+</html>
